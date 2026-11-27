@@ -1,0 +1,194 @@
+---
+import Base from '../layouts/Base.astro';
+import { themen } from '../data/site.js';
+import { getCollection } from 'astro:content';
+import '@fontsource/fraunces/600.css';
+
+const posts = (await getCollection('journal')).sort((a, b) => b.data.datum - a.data.datum).slice(0, 3);
+const namen = { coaching: 'Coaching', consulting: 'Consulting', culture: 'Culture' };
+---
+<Base description="Coaching, Consulting und Culture von Patrick Tributsch. Einzel- und Gruppencoaching, Beratung, Teamentwicklung draussen und Kulturdiagnose.">
+  <section class="grund">
+    <div class="wrap zwei abschnitt">
+      <div class="text stapel" style="gap: 28px">
+        <h1>Coaching<span style="color: var(--gruen)">.</span><br />Consulting<span style="color: var(--petrol)">.</span><br />Culture<span style="color: var(--gruen)">.</span></h1>
+        <p class="lead" style="max-width: 560px">Ich inspiriere meine Kundinnen und Kunden, ihre Leitbilder zum Leben zu erwecken, und unterstütze sie, neue Denkmuster aufzubauen. Am liebsten draussen.</p>
+        <div class="reihe" style="gap: 14px">
+          <a class="btn" href="/kontakt">Gespräch vereinbaren</a>
+          <a class="btn ghost" href="#saeulen">Angebot ansehen</a>
+        </div>
+        <p class="leise">Für Führungskräfte, Teams, KMU, Verwaltungsräte und Gründerinnen und Gründer.</p>
+      </div>
+      <div class="bild"><img src="/img/weg.webp" alt="Wanderweg mit Wegweiser in einem Bergtal, dahinter vergletscherte Gipfel" width="1200" height="1600" style="height: 540px; object-position: center 62%" /></div>
+    </div>
+  </section>
+
+  <section id="saeulen" class="wrap abschnitt stapel-gross">
+    <div class="stapel schmal" style="gap: 12px">
+      <p class="eyebrow">Drei Wege</p>
+      <h2>Wobei kann ich dich begleiten?</h2>
+    </div>
+    <div class="reihe">
+      <article class="card">
+        <h3><span class="dot coaching"></span>Coaching</h3>
+        <p><strong>Für dich als Person.</strong></p>
+        <ul>
+          <li>Du hast neu eine Führungsfunktion übernommen</li>
+          <li>Du brauchst eine Standortbestimmung deiner beruflichen Laufbahn</li>
+          <li>Ein Gespräch bereitet dir Sorge</li>
+        </ul>
+        <a class="unten" href="/coaching">Mehr zum Coaching</a>
+      </article>
+      <article class="card">
+        <h3><span class="dot consulting"></span>Consulting</h3>
+        <p><strong>Für dein Unternehmen.</strong></p>
+        <ul>
+          <li>Strategie und Struktur passen nicht mehr zusammen</li>
+          <li>Ein Vorhaben braucht jemanden, der es führt</li>
+          <li>Du suchst einen Verwaltungsrat mit Praxiserfahrung</li>
+        </ul>
+        <a class="unten" href="/consulting">Mehr zum Consulting</a>
+      </article>
+      <article class="card">
+        <h3><span class="dot culture"></span>Culture</h3>
+        <p><strong>Für euch als Team.</strong></p>
+        <ul>
+          <li>Du hast gerade ein neues Team übernommen</li>
+          <li>Das gegenseitige Vertrauen könnte besser sein</li>
+          <li>Über die Jahre haben sich Eigenheiten eingeschlichen</li>
+        </ul>
+        <a class="unten" href="/culture">Mehr zu Culture</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="blau">
+    <div class="wrap abschnitt stapel-gross" style="gap: 36px">
+      <div class="stapel" style="gap: 12px">
+        <p class="eyebrow">Themen</p>
+        <h2>Woran wir arbeiten können</h2>
+      </div>
+      <div class="raster">
+        {themen.map((t) => (
+          <a class="kachel" href={`/themen/${t.slug}`}>
+            <strong>{t.name}</strong>
+            <span>{t.kurz}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap zwei abschnitt">
+    <div class="bild"><img src="/img/huette.webp" alt="Patrick im Aufstieg über Fels zu einer Berghütte, mit Seil am Rucksack" width="1200" height="1600" loading="lazy" style="object-position: center 55%" /></div>
+    <div class="text stapel">
+      <p class="eyebrow">Das Format</p>
+      <h2 style="font-size: clamp(38px, 4.6vw, 54px); font-weight: 800">Walking.<br />Talking.<br />Coaching.</h2>
+      <p style="max-width: 500px">Frische Luft einzuatmen, den eigenen Rhythmus seiner Schritte zu erleben und die Schönheit der Natur zu geniessen, entspannt den Geist und lässt kreative Ideen und neue Gedankengänge zu.</p>
+      <div><a class="btn" href="/walking-talking-coaching">So funktioniert es</a></div>
+    </div>
+  </section>
+
+  <section class="blau">
+    <div class="wrap abschnitt stapel" style="align-items: center; gap: 28px; padding-top: 96px; padding-bottom: 96px">
+      <p class="spruch">Mehr <span class="g">Begeisterung</span> und <span class="p">Sinn</span> bei der <span class="g">Zusammenarbeit</span> und dem <span class="p">Erreichen</span> <span class="g">gemeinsamer</span> <span class="p">Ziele</span>, weil <span class="g">Zeit</span> so <span class="p">wertvoll</span> ist!</p>
+      <p class="eyebrow" style="color: #b8cbd6; letter-spacing: 0.16em">Ganzheitlich · Interdisziplinär · Nachhaltig</p>
+    </div>
+  </section>
+
+  <section class="grund">
+    <div class="wrap abschnitt stapel-gross" style="gap: 36px">
+      <div class="stapel" style="gap: 12px">
+        <p class="eyebrow">So läuft es ab</p>
+        <h2>In drei Schritten zur Zusammenarbeit</h2>
+      </div>
+      <div class="reihe">
+        <div class="stapel" style="flex: 1 1 280px; gap: 10px">
+          <p class="zahl" style="color: var(--gruen)">1</p>
+          <h3>Kennenlernen</h3>
+          <p>Ein erstes Gespräch, kostenlos und unverbindlich. Wir klären den Kontext und ob es passt.</p>
+        </div>
+        <div class="stapel" style="flex: 1 1 280px; gap: 10px">
+          <p class="zahl" style="color: var(--petrol)">2</p>
+          <h3>Vereinbaren</h3>
+          <p>Wir klären Fragestellung und Erwartungen, setzen das Ziel und planen das Vorgehen.</p>
+        </div>
+        <div class="stapel" style="flex: 1 1 280px; gap: 10px">
+          <p class="zahl" style="color: var(--blau)">3</p>
+          <h3>Umsetzen und prüfen</h3>
+          <p>Wir arbeiten am Thema, kontrollieren die Zielerreichung und schliessen sauber ab.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap abschnitt stapel-gross">
+    <div class="stapel schmal" style="gap: 12px">
+      <p class="eyebrow">Eigene Projekte</p>
+      <h2>Ich rate nur, was ich selbst mache</h2>
+      <p class="lead">Zwei Apps entstehen bei triCOMM. Beide baue ich mit AI-Werkzeugen, vom ersten Problem bis zur Beta.</p>
+    </div>
+    <div class="reihe">
+      <article class="card dunkel" style="flex: 2 1 460px">
+        <img src="/img/gipfel.webp" alt="Patrick mit Seil und Helm unter einem felsigen Gipfelaufbau" width="768" height="1024" loading="lazy" style="width: 100%; height: 260px; object-fit: cover; object-position: center 45%; border-radius: 10px" />
+        <p class="eyebrow">Beta</p>
+        <div style="display: flex; align-items: center; gap: 16px">
+          <img src="/img/alpinguru.svg" alt="" width="64" height="64" />
+          <h3 style="font-size: 34px"><span style="font-weight: 500">alpin</span><span style="font-weight: 800">GURU</span></h3>
+        </div>
+        <p style="color: #e6f0f5">Tourenplanung mit dem Wissen der Profis. Verhältnisberichte von Bergführern und Hüttenwarten, mit Bildern der Schlüsselstellen.</p>
+        <a class="unten" href="/projekte/alpinguru">Mehr zu alpinGURU</a>
+      </article>
+      <article class="card">
+        <img src="/img/opisometer-route.webp" alt="Opisometer: geplante Schwellenrunde auf der Karte, darunter das Höhenprofil mit den markierten Anstiegen" width="506" height="710" loading="lazy" style="width: 100%; height: 340px; object-fit: cover; object-position: center bottom; border-radius: 10px; border: 1px solid var(--linie)" />
+        <p class="eyebrow">Beta</p>
+        <h3>Opisometer</h3>
+        <p style="font-size: 18px">Trainingsrouten fürs Rennrad. Du sagst, welches Training du absolvieren willst, Opisometer findet die passende Strecke.</p>
+        <a class="unten" href="/projekte/opisometer">Mehr zu Opisometer</a>
+      </article>
+      <article class="card">
+        <div style="height: 340px; background: #f3eee2; border-radius: 10px; padding: 22px 22px 14px; display: flex; flex-direction: column; gap: 10px">
+          <div style="display: flex; align-items: baseline; flex-wrap: wrap; gap: 10px">
+            <span style="font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 34px; letter-spacing: -0.6px; color: #1e241c; line-height: 1">zafra</span>
+            <span style="font-size: 14px; color: #4a5246">Papier aus Zuckerrohr</span>
+          </div>
+          <img src="/img/zafra-papier.webp" alt="Zwei Ries Kopierpapier aus Zuckerrohr von zafra, eines natur und eines weiss" width="685" height="361" loading="lazy" style="width: 100%; flex: 1 1 0; min-height: 0; object-fit: contain; mix-blend-mode: multiply" />
+        </div>
+        <p class="eyebrow">Shop der JMTP GmbH</p>
+        <h3>zafra.ch</h3>
+        <p style="font-size: 18px">Papier, das vorher Zucker war. Kopierpapier, Couverts und Notizbuch aus Zuckerrohr, ohne Holz.</p>
+        <a class="unten" href="https://www.zafra.ch/" rel="noopener">zafra.ch</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="grund">
+    <div class="wrap zwei abschnitt">
+      <div class="bild"><img src="/img/portrait-draussen.webp" alt="Porträt von Patrick Tributsch vor einer Berglandschaft" width="768" height="1024" loading="lazy" style="height: 460px; object-position: center 30%" /></div>
+      <div class="text stapel">
+        <p class="eyebrow">Über mich</p>
+        <h2>Patrick Tributsch</h2>
+        <p style="max-width: 580px">Nachhaltigkeitsenthusiast. Problemlöser. VernetztDenker. Über 13 Jahre UBS in verschiedenen Führungs- und Projektrollen, davor Raiffeisen Schweiz. Zwei Master, in Coaching und Supervision und in Corporate Finance. Heute Unternehmer und Verwaltungsrat.</p>
+        <p class="leise" style="max-width: 580px">Seit 2020 selbstständig mit triCOMM. Aktives Mitglied im Berufsverband bso seit 2011.</p>
+        <a href="/ueber-mich" style="font-weight: 700">Mehr über mich</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap abschnitt stapel-gross" style="gap: 32px">
+    <div class="stapel" style="gap: 12px">
+      <p class="eyebrow">Journal</p>
+      <h2>Neuste Beiträge</h2>
+    </div>
+    <div class="reihe">
+      {posts.map((p) => (
+        <article class="card">
+          <p class="eyebrow"><span class={`dot klein ${p.data.saeule}`}></span>{namen[p.data.saeule]}</p>
+          <h3 style="font-size: 24px; line-height: 1.25">{p.data.titel}</h3>
+          <p class="leise">{p.data.datum.toLocaleDateString('de-CH', { day: 'numeric', month: 'long', year: 'numeric' })}</p>
+          <a class="unten" href={`/journal/${p.id}`}>Lesen</a>
+        </article>
+      ))}
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,57 @@
+---
+import Base from '../layouts/Base.astro';
+import { prozess } from '../data/site.js';
+---
+<Base title="Coaching" description="Einzelcoaching, Gruppencoaching und Supervision mit Patrick Tributsch. Im Büro, online oder draussen in der Natur." bild="/img/spur.webp">
+  <section class="grund">
+    <div class="wrap zwei abschnitt">
+      <div class="text stapel">
+        <p class="eyebrow"><span class="dot klein coaching"></span>Coaching</p>
+        <h1>Einzelcoaching. Gruppencoaching. Supervision.</h1>
+        <p class="lead">Ich unterstütze und begleite dich als neutraler, aber hinterfragender Gesprächspartner.</p>
+        <div><a class="btn" href="/kontakt">Kostenlose Erstbesprechung</a></div>
+      </div>
+      <div class="bild"><img src="/img/spur.webp" alt="Aufstiegsspur im Schnee in einem Hochtal, im Vordergrund der Schatten eines Skitourengängers" width="768" height="1024" /></div>
+    </div>
+  </section>
+
+  <section class="wrap abschnitt stapel-gross">
+    <div class="stapel schmal">
+      <h2>Wann ein Coaching hilft</h2>
+      <ul class="prosa" style="padding-left: 24px; gap: 10px">
+        <li>Du benötigst eine Standortbestimmung deiner beruflichen Laufbahn?</li>
+        <li>Du hast neu eine Führungsfunktion übernommen und möchtest dich dabei begleiten lassen?</li>
+        <li>Du möchtest zielgerichtet deine Führungsfähigkeiten erweitern oder vertiefen?</li>
+        <li>Du benötigst Unterstützung in der Auflösung und Überwindung von Konflikten (mit Mitarbeitenden, Herausforderungen im Team, mit deiner oder deinem Vorgesetzten)?</li>
+        <li>Ein Gespräch bereitet dir Sorge, weil der Inhalt für dich schwierig erscheint?</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="grund">
+    <div class="wrap abschnitt stapel-gross">
+      <div class="stapel schmal">
+        <p class="eyebrow">Vorgehen</p>
+        <h2>Ein klar strukturierter Beratungsprozess</h2>
+        <p>Ich wende alle bekannten Beratungsmodelle (systemisch-lösungsorientiert, gestalttherapeutisch, transaktionsanalytisch) themen- und personenspezifisch an. Der erste Schritt ist unverbindlich, alles Weitere vereinbaren wir vertraglich.</p>
+      </div>
+      <ol class="schritte schmal">
+        {prozess.map(([t, d]) => <li><div><strong>{t}.</strong> {d}</div></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="wrap zwei abschnitt">
+    <div class="text stapel">
+      <h2>Wo und wie wir arbeiten</h2>
+      <p>Das Coaching kann als situative Unterstützung bei konkreten Fragestellungen oder in regelmässig stattfindenden Auszeiten strukturiert werden.</p>
+      <p>Die Termine können stundenweise als Haus- oder Bürobesuch bei dir, bei mir in Hünikon, in Winterthur oder Zürich oder auch online stattfinden.</p>
+      <p>Oder wir gehen gemeinsam einen halben oder ganzen Tag raus in die Natur und nutzen diese als Inspiration und Arbeitskontext: Waldspaziergang, Wanderung, Bergtour, Klettertour, je nach deinen Bedürfnissen.</p>
+      <div class="reihe" style="gap: 14px">
+        <a class="btn" href="/walking-talking-coaching">Walking. Talking. Coaching.</a>
+        <a class="btn ghost" href="/kontakt">Kontakt aufnehmen</a>
+      </div>
+    </div>
+    <div class="bild"><img src="/img/huette.webp" alt="Patrick im Aufstieg über Fels zu einer Berghütte" width="1200" height="1600" loading="lazy" style="object-position: center 55%" /></div>
+  </section>
+</Base>

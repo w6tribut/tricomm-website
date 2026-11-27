@@ -1,0 +1,95 @@
+---
+import '@fontsource/barlow/300.css';
+import '@fontsource/barlow/500.css';
+import '@fontsource/barlow/600.css';
+import '@fontsource/barlow/700.css';
+import '@fontsource/barlow/800.css';
+import '@fontsource/source-sans-3/400.css';
+import '@fontsource/source-sans-3/600.css';
+import '@fontsource/source-sans-3/700.css';
+import '../styles/global.css';
+import { kontakt } from '../data/site.js';
+
+const { title, description, bild = '/img/weg.webp', ohneFuss = false } = Astro.props;
+const pfad = Astro.url.pathname.replace(/\/$/, '') || '/';
+const voll = title ? `${title} | triCOMM` : 'triCOMM | Coaching. Consulting. Culture.';
+const nav = [
+  ['/coaching', 'Coaching'],
+  ['/consulting', 'Consulting'],
+  ['/culture', 'Culture'],
+  ['/projekte', 'Projekte'],
+  ['/journal', 'Journal'],
+  ['/ueber-mich', 'Über mich'],
+];
+const aktiv = (h) => pfad === h || pfad.startsWith(h + '/');
+const kanonisch = new URL(pfad, Astro.site).href;
+---
+<!doctype html>
+<html lang="de-CH">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{voll}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={kanonisch} />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:title" content={voll} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={kanonisch} />
+    <meta property="og:image" content={new URL(bild, Astro.site).href} />
+    <meta property="og:locale" content="de_CH" />
+    <script is:inline>
+      window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+      window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
+    </script>
+    <script is:inline defer src="/_vercel/insights/script.js"></script>
+    <script is:inline defer src="/_vercel/speed-insights/script.js"></script>
+  </head>
+  <body>
+    <a href="#inhalt" class="btn" style="position:absolute;left:-9999px" onfocus="this.style.left='16px';this.style.top='16px';this.style.zIndex=20" onblur="this.style.left='-9999px'">Zum Inhalt</a>
+    <header class="kopf">
+      <div class="wrap">
+        <a class="marke" href="/" aria-label="triCOMM Startseite">
+          <img src="/img/logo.png" alt="" width="44" height="44" />
+          <span><span class="tri">tri</span><span class="comm">COMM</span></span>
+        </a>
+        <nav class="nav" aria-label="Hauptnavigation">
+          {nav.map(([h, t]) => <a href={h} aria-current={aktiv(h) ? 'page' : undefined}>{t}</a>)}
+          <a class="btn" href="/kontakt">Gespräch vereinbaren</a>
+        </nav>
+      </div>
+    </header>
+    <main id="inhalt">
+      <slot />
+    </main>
+    <footer class="fuss">
+      {!ohneFuss && (
+        <div class="wrap oben">
+          <div class="stapel" style="flex: 999 1 420px; min-width: 0">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:24px">
+              <img class="rund" src="/img/portrait.webp" alt="Patrick Tributsch" width="128" height="128" loading="lazy" />
+              <h2>Reden wir.</h2>
+            </div>
+            <p class="lead" style="max-width: 480px">Das erste Gespräch ist kostenlos und unverbindlich. Am Telefon, per Mail oder gleich unterwegs.</p>
+            <div class="reihe" style="gap: 14px">
+              <a class="btn" href="/kontakt">Nachricht schreiben</a>
+              <a class="btn ghost" href={`tel:${kontakt.telLink}`}>{kontakt.tel}</a>
+            </div>
+          </div>
+          <address style="flex: 1 1 240px; font-style: normal; font-size: 17px; line-height: 1.7; color: #e6f0f5">
+            triCOMM GmbH<br />{kontakt.strasse}<br />{kontakt.ort}<br />
+            <a href={`mailto:${kontakt.mail}`}>{kontakt.mail}</a>
+          </address>
+        </div>
+      )}
+      <div class="wrap unten-zeile">
+        <span>© {new Date().getFullYear()} triCOMM GmbH</span>
+        <a href="/impressum">Impressum</a>
+        <a href="/datenschutz">Datenschutz</a>
+        <a href="https://www.linkedin.com/company/tricomm-gmbh" rel="noopener">LinkedIn</a>
+      </div>
+    </footer>
+  </body>
+</html>

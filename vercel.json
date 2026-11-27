@@ -1,0 +1,40 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "astro",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/angebot", "destination": "/#saeulen", "permanent": true },
+    { "source": "/einzel-und-gruppencoaching", "destination": "/coaching", "permanent": true },
+    { "source": "/teamentwicklung", "destination": "/culture#teamentwicklung", "permanent": true },
+    { "source": "/organisationsberatung", "destination": "/consulting", "permanent": true },
+    { "source": "/bsp-erlebnis", "destination": "/culture#teamentwicklung", "permanent": true },
+    { "source": "/bsp-natur", "destination": "/culture#teamentwicklung", "permanent": true },
+    { "source": "/unsere-kunden", "destination": "/culture#werte", "permanent": true },
+    { "source": "/ueber-uns", "destination": "/ueber-mich", "permanent": true },
+    { "source": "/unsere-werte", "destination": "/culture#werte", "permanent": true },
+    { "source": "/unsere-geschichte", "destination": "/ueber-mich", "permanent": true },
+    { "source": "/unser-team", "destination": "/ueber-mich", "permanent": true },
+    { "source": "/netzwerk", "destination": "/culture#netzwerk", "permanent": true },
+    { "source": "/book-online", "destination": "/kontakt", "permanent": true },
+    { "source": "/blog", "destination": "/journal", "permanent": true },
+    { "source": "/blog/:pfad*", "destination": "/journal", "permanent": true },
+    { "source": "/post/2020_05_21", "destination": "/journal/fruehstueck-in-der-krise", "permanent": true },
+    { "source": "/post/die-vision-in-der-krise-oder-ideenlos-durch-die-krise", "destination": "/journal/die-vision-in-der-krise", "permanent": true },
+    { "source": "/post/kulturrevolution-in-12-schritten-entfesseln-sie-das-potenzial-ihres-unternehmens", "destination": "/journal/kulturrevolution-in-12-schritten", "permanent": true },
+    { "source": "/post/wir-d%C3%BCrfen-entfesseln-so-gestalten-wir-kompetenzen-bef%C3%A4higung-und-engagement", "destination": "/journal/wir-duerfen-entfesseln", "permanent": true },
+    { "source": "/post/kultur-als-erfolgsfaktor-messen-ver%C3%A4ndern-umsetzen", "destination": "/journal/kultur-als-erfolgsfaktor", "permanent": true },
+    { "source": "/post/ein-r%C3%BCckschritt-f%C3%BCr-vielfalt-und-unternehmenskultur", "destination": "/journal/ein-rueckschritt-fuer-vielfalt", "permanent": true },
+    { "source": "/post/:pfad*", "destination": "/journal", "permanent": true }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "X-Frame-Options", "value": "SAMEORIGIN" }
+      ]
+    }
+  ]
+}

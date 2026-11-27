@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import { kontakt } from '../data/site.js';
+---
+<Base title="Impressum" description="Impressum der triCOMM GmbH, Hünikon.">
+  <section class="wrap abschnitt">
+    <div class="schmal prosa" style="margin: 0 auto">
+      <h1 style="font-size: clamp(36px, 4.6vw, 56px)">Impressum</h1>
+
+      <h2>Betreiberin dieser Website</h2>
+      <p>triCOMM GmbH<br />{kontakt.strasse}<br />{kontakt.ort}, Schweiz</p>
+      <p>Vertreten durch: Patrick Tributsch, Geschäftsführer<br />UID: {kontakt.uid}</p>
+      <p>Telefon: <a href={`tel:${kontakt.telLink}`}>{kontakt.tel}</a><br />E-Mail: <a href={`mailto:${kontakt.mail}`}>{kontakt.mail}</a></p>
+
+      <h2>Haftungsausschluss</h2>
+      <p>Die Inhalte dieser Website wurden sorgfältig erstellt. Für Richtigkeit, Vollständigkeit und Aktualität übernimmt die Betreiberin keine Gewähr. Soweit gesetzlich zulässig, lehnt die Betreiberin jede Haftung für Schäden aus der Nutzung der Website ab; vorbehalten bleibt die Haftung für grobe Fahrlässigkeit und Vorsatz.</p>
+      <p>Diese Website enthält Verweise auf Websites Dritter. Für deren Inhalte sind ausschliesslich die jeweiligen Betreiber verantwortlich.</p>
+
+      <h2>Urheberrecht</h2>
+      <p>Texte, Bilder und Grafiken auf dieser Website gehören der triCOMM GmbH oder werden mit Zustimmung der Rechteinhaber verwendet. Eine Verwendung ausserhalb dieser Website braucht die vorgängige Zustimmung der Betreiberin.</p>
+
+      <h2>Recht und Gerichtsstand</h2>
+      <p>Es gilt schweizerisches Recht. Gerichtsstand ist der Sitz der Betreiberin.</p>
+
+      <p class="leise">Stand: November 2026</p>
+    </div>
+  </section>
+</Base>

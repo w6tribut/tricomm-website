@@ -1,0 +1,84 @@
+---
+import Base from '../layouts/Base.astro';
+import { themen, prozess } from '../data/site.js';
+---
+<Base title="Consulting" description="Beratungsmandat, Projektmanagement, Verwaltungsratsmandat und Schulung im Mandat. Organisationsberatung beginnt bei triCOMM immer mit einer Kulturdiagnose." bild="/img/firn.webp">
+  <section class="grund">
+    <div class="wrap zwei abschnitt">
+      <div class="text stapel">
+        <p class="eyebrow"><span class="dot klein consulting"></span>Consulting</p>
+        <h1>Strategie. Struktur. Kultur.</h1>
+        <p class="lead">‘Structure follows strategy’, diese Aussage hast du sicherlich auch schon einmal gehört. Aber was passiert, wenn die Strategie deines Bereichs oder Teams nicht mehr so klar ist und die Struktur über Jahre ‘gewuchert’ hat? Die Kultur leidet.</p>
+        <div><a class="btn" href="/kontakt?thema=Consulting">Angebot anfragen</a></div>
+      </div>
+      <div class="bild"><img src="/img/firn.webp" alt="Verschneiter Firngrat mit spitzem Gipfel vor tiefblauem Himmel" width="1024" height="768" /></div>
+    </div>
+  </section>
+
+  <section class="wrap abschnitt stapel-gross">
+    <div class="stapel schmal" style="gap: 12px">
+      <p class="eyebrow">Vier Formen</p>
+      <h2>Wie ich für dein Unternehmen arbeite</h2>
+    </div>
+
+    <div class="reihe">
+      <article class="card" id="beratungsmandat" style="flex: 1 1 460px">
+        <h3>Beratungsmandat</h3>
+        <p>Einfach die Strategie neu zu definieren und zu hoffen, dass am Ende eine Änderung in der Kultur stattfindet, das funktioniert leider nicht. Daher fange ich zuerst mit einer Kulturdiagnose an und bediene mich des Entwicklungsmodells Unternehmenskultur.</p>
+        <p>Denn nur wenn wir die innere Haltung des Teams oder der Abteilung in Einklang mit Vision und Strategie bringen und die persönlichen Bedürfnisse jedes Einzelnen adressieren, wird sich eine positive Veränderung der Kultur ergeben.</p>
+        <p>Mit einer solchen Herangehensweise stelle ich sicher, dass die Veränderung ganzheitlich, interdisziplinär und der Erfolg nachhaltig sichergestellt werden kann.</p>
+        <a class="unten" href="/culture#kulturdiagnose">Zur Kulturdiagnose</a>
+      </article>
+
+      <article class="card" id="projektmanagement" style="flex: 1 1 460px">
+        <h3>Projektmanagement</h3>
+        <p>Manche Vorhaben brauchen keinen Rat, sondern jemanden, der sie führt. Ich übernehme die Leitung eines Projekts oder Programms, auf Zeit und mit klarem Auftrag.</p>
+        <p>Das habe ich über zwei Jahrzehnte gemacht: als Projektleiter bei Raiffeisen Schweiz, als Leiter eines Teams von Business Consultants und zuletzt als Verantwortlicher für das Change-Portfolio im Wealth Management der UBS. Und ich mache es heute bei meinen eigenen Projekten.</p>
+        <a class="unten" href="/projekte">Zu den eigenen Projekten</a>
+      </article>
+
+      <article class="card" id="verwaltungsrat" style="flex: 1 1 460px">
+        <h3>Verwaltungsratsmandat</h3>
+        <p>Ich übernehme Mandate als Mitglied des Verwaltungsrats. Für KMU und Startups, die im Gremium jemanden wollen, der Strategie, Organisation, Finanzen und digitale Vorhaben aus eigener Praxis kennt.</p>
+        <p>Ich bin Verwaltungsrat der Tributsch AG und war von 2015 bis 2023 Verwaltungsratspräsident der LV4E AG. Verwaltungsräte und Bankleitungen habe ich schon bei Raiffeisen Schweiz gecoacht.</p>
+        <a class="unten" href="/ueber-mich">Zum Werdegang</a>
+      </article>
+
+      <article class="card" id="schulung" style="flex: 1 1 460px">
+        <h3>Schulung im Mandat</h3>
+        <p>Eine Veränderung ist erst geschafft, wenn die Menschen sie können. Darum erarbeite ich innerhalb eines Mandats auch das Schulungskonzept dazu.</p>
+        <p>Auf Wunsch halte ich die Schulung selbst. Als J+S Kursleiter Sportklettern habe ich gelernt, Wissen so weiterzugeben, dass andere damit selbständig werden.</p>
+        <a class="unten" href="/kontakt?thema=Schulung">Schulung besprechen</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="blau">
+    <div class="wrap abschnitt stapel-gross" style="gap: 36px">
+      <div class="stapel" style="gap: 12px">
+        <p class="eyebrow">Themen</p>
+        <h2>Woran wir arbeiten können</h2>
+      </div>
+      <div class="raster">
+        {themen.map((t) => (
+          <a class="kachel" href={`/themen/${t.slug}`}>
+            <strong>{t.name}</strong>
+            <span>{t.kurz}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap abschnitt stapel-gross">
+    <div class="stapel schmal">
+      <p class="eyebrow">Vorgehen</p>
+      <h2>Der Beratungsprozess</h2>
+      <p>Der erste Schritt ist unverbindlich. Alles Weitere vereinbaren wir vertraglich.</p>
+    </div>
+    <ol class="schritte schmal">
+      {prozess.map(([t, d]) => <li><div><strong>{t}.</strong> {d}</div></li>)}
+    </ol>
+    <div><a class="btn" href="/kontakt?thema=Consulting">Nimm mit mir Kontakt auf</a></div>
+  </section>
+</Base>

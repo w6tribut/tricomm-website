@@ -1,0 +1,178 @@
+---
+import Base from '../layouts/Base.astro';
+
+const erlebnis = ['Eintreffen bei der Kletterhalle', 'Übergabe und Anpassung Klettermaterial', 'Zielsetzung Teamentwicklung', 'Einführung der Kletterregeln, Seil-Kommandos und Sichern', 'Seilteams bilden', 'Sich innerhalb der Teams mit der Sicherungsmethode vertraut machen', 'Klettern im Team, Teams sichern sich selbst', 'Seilparcours', 'Review Erlebnis', 'Feedback und Abschluss Teamentwicklung'];
+const natur1 = ['Anreise mit ÖV', 'Übergabe und Anpassung Material, Rucksackcheck', 'Schneeschuhwanderung Teil I', 'Zwischenverpflegung', 'Klettersteig', 'Schneeschuhwanderung Teil II', 'Mittagessen', 'Schneeiglu bauen', 'Gemeinsam Nachtessen kochen und essen', 'Review und Feedback 1. Tag', 'Gemütliches Beisammensein', 'Übernachtung im Schneeiglu'];
+const natur2 = ['Gemeinsames Frühstück', 'Input Partner oder Auftraggeber', 'Übergabe Material und Rucksackcheck', 'Schneeschuhwanderung Teil III', 'Review und Feedback 2. Tag', 'Abschluss Teamentwicklung', 'Rückreise mit ÖV'];
+const diagnose = [
+  ['Kontakt', 'Erstes Gespräch mit Kennenlernen. Kontext klären und Vertrauen aufbauen. Unverbindlich.'],
+  ['Vereinbarung', 'Klärung der Fragestellung und der Erwartungen. Zielsetzung der Kulturdiagnose, Planung und Strukturierung.'],
+  ['Erhebung von Ist und Soll', 'Quantitative und qualitative Umfrage. Sichtung von Dokumenten und Strukturen. Visualisierung und Verbalisierung der Resultate.'],
+  ['Massnahmenkatalog', 'Ausarbeitung von Handlungsoptionen anhand der zwölf Handlungsfelder.'],
+  ['Umsetzung', 'Definierte Handlungen ausführen, Interventionen, Übungen und Transfer.'],
+  ['Review', 'Zielerreichung kontrollieren. Erfolgsmessung, Aufwand und Hürden. Ableitung neuer Handlungsschritte.'],
+  ['Abschluss', 'Gegenseitiges Feedback, Bewertung und formale Beendigung des Kontrakts.'],
+];
+const modell = [
+  ['Wir wollen', 'Vision, Strategie, Struktur', '/journal/die-vision-in-der-krise'],
+  ['Werte, Zusammenarbeit, Kommunikation', 'Was auf Vision, Strategie und Struktur aufbaut', '/journal/kulturrevolution-in-12-schritten'],
+  ['Wir dürfen', 'Kompetenzen, Befähigung, Engagement', '/journal/wir-duerfen-entfesseln'],
+  ['Wir können', 'Lernfähigkeit, Veränderungswille, Umsetzungsstärke', '/journal/kultur-als-erfolgsfaktor'],
+];
+---
+<Base title="Culture" description="Teamentwicklung draussen, Kulturdiagnose und das Entwicklungsmodell Unternehmenskultur von triCOMM. Ganzheitlich, interdisziplinär, nachhaltig." bild="/img/grat.webp">
+  <section class="grund">
+    <div class="wrap zwei abschnitt">
+      <div class="text stapel">
+        <p class="eyebrow"><span class="dot klein culture"></span>Culture</p>
+        <h1>Erlebnis. Natur. Dynamik.</h1>
+        <p class="lead">Ich biete massgeschneiderte Teamentwicklungen an, welche gemeinsame Erlebnisse kreieren, Lernen durch Erfahren ermöglichen und die Teamdynamik spürbar werden lassen. Ich lasse euch mit dem Erlebten nicht alleine, sondern begleite euch durch den gesamten Veränderungsprozess.</p>
+        <div><a class="btn" href="/kontakt?thema=Culture">Angebot anfragen</a></div>
+      </div>
+      <div class="bild"><img src="/img/grat.webp" alt="Felsgrat über einem Wolkenmeer, von einer Seite zieht Nebel auf" width="1024" height="768" /></div>
+    </div>
+  </section>
+
+  <section class="wrap abschnitt stapel-gross" id="teamentwicklung">
+    <div class="stapel schmal">
+      <p class="eyebrow">Teamentwicklung draussen</p>
+      <h2>Wann eine Teamentwicklung hilft</h2>
+      <ul class="prosa" style="padding-left: 24px; gap: 10px">
+        <li>Du hast gerade ein neues Team übernommen und möchtest eine Standortbestimmung mit dem Team durchführen?</li>
+        <li>Das gegenseitige Vertrauen in deinem Team könnte verbessert werden?</li>
+        <li>Dein Team arbeitet seit mehreren Jahren zusammen und es haben sich einige Eigenheiten eingeschlichen, welche die Effizienz der Zusammenarbeit verschlechtern?</li>
+      </ul>
+    </div>
+    <div class="reihe">
+      <article class="card">
+        <h3>Teamerlebnis</h3>
+        <ul>
+          <li>Sich gegenseitig blind vertrauen.</li>
+          <li>Vier Hände arbeiten schneller als zwei.</li>
+          <li>Nur als Team kann man weit gehen.</li>
+          <li>Versteckte Talente sichtbar machen.</li>
+        </ul>
+        <p style="font-size: 17px">Ich setze die gewünschten Entwicklungsthemen oder den Unternehmenskontext (Projekt, Organisation, Strategie oder Vision) in greifbare Handlungen und Erlebnisse um.</p>
+      </article>
+      <article class="card">
+        <h3>Natur</h3>
+        <p style="font-size: 17px">Die Natur dient uns als Entwicklungsfeld, in dem wir Alltagssituationen im Team unter einfachen Verhältnissen nachahmen können.</p>
+        <p style="font-size: 17px">Es braucht kein Vorwissen, der Fokus kann ganz gezielt auf den gewünschten Entwicklungsbereich gelegt werden.</p>
+      </article>
+      <article class="card">
+        <h3>Teamdynamik</h3>
+        <p style="font-size: 17px">Die Nachhaltigkeit einer Teamentwicklung kann nur sichergestellt werden, wenn man sich am Ende auch kritisch mit der Teamdynamik auseinandersetzt.</p>
+        <p style="font-size: 17px">Sich gegenseitig Feedback geben, das Erlebte nochmals Revue passieren lassen und für sich festhalten, was man Positives wie Negatives mitnimmt, ist der Motor, der die Veränderung antreibt.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="grund">
+    <div class="wrap abschnitt stapel-gross">
+      <div class="stapel schmal">
+        <p class="eyebrow">Zwei Beispiele</p>
+        <h2>So sieht das konkret aus</h2>
+        <p>Beide Abläufe wurden real durchgeführt. Anpassungen an eure Bedürfnisse (Zeitbedarf, Anzahl Teilnehmende, Örtlichkeit, Erlebnis) sind jederzeit möglich.</p>
+      </div>
+      <div class="reihe">
+        <article class="card" style="flex: 1 1 380px">
+          <p class="eyebrow">Beispiel: Erlebnis</p>
+          <h3>Vier Stunden in der Kletterhalle</h3>
+          <p class="leise">12 Teilnehmende, 2 Trainer, Klettermaterial inklusive</p>
+          <ol style="padding-left: 22px; font-size: 17px; line-height: 1.6">{erlebnis.map((e) => <li>{e}</li>)}</ol>
+        </article>
+        <article class="card" style="flex: 1 1 380px">
+          <p class="eyebrow">Beispiel: Natur</p>
+          <h3>Zwei Tage mit Schneeschuhen und Iglu</h3>
+          <p class="leise">8 Teilnehmende, 2 Trainer, Schneeschuhe, Klettersteig-Material und Verpflegung inklusive</p>
+          <p style="font-size: 17px"><strong>1. Tag</strong></p>
+          <ol style="padding-left: 22px; font-size: 17px; line-height: 1.6">{natur1.map((e) => <li>{e}</li>)}</ol>
+          <p style="font-size: 17px"><strong>2. Tag</strong></p>
+          <ol style="padding-left: 22px; font-size: 17px; line-height: 1.6">{natur2.map((e) => <li>{e}</li>)}</ol>
+        </article>
+      </div>
+      <p>Nimm mit mir Kontakt auf. Ich erstelle euch gerne ein auf eure Bedürfnisse zugeschnittenes Angebot.</p>
+    </div>
+  </section>
+
+  <section class="wrap abschnitt stapel-gross" id="kulturdiagnose">
+    <div class="stapel schmal">
+      <p class="eyebrow">Kulturdiagnose</p>
+      <h2>Die Kultur muss eine Veränderung mittragen können</h2>
+      <p>Meine Organisationsberatung startet immer zuerst mit einer Kulturdiagnose. Denn die Kultur der Organisation muss in der Lage sein, eine Veränderung der Strategie oder Struktur mitzutragen.</p>
+    </div>
+    <ol class="schritte schmal">
+      {diagnose.map(([t, d]) => <li><div><strong>{t}.</strong> {d}</div></li>)}
+    </ol>
+  </section>
+
+  <section class="blau">
+    <div class="wrap abschnitt stapel-gross" style="gap: 36px">
+      <div class="stapel schmal" style="gap: 12px">
+        <p class="eyebrow">Entwicklungsmodell Unternehmenskultur</p>
+        <h2>Vier Quadranten, zwölf Handlungsfelder</h2>
+        <p>Das Modell lehnt sich an das Organisationskultur-Modell von Denison an, weicht aber durch langjährige Beratungserfahrung in einigen Kernbereichen entscheidend davon ab. Jeden Quadranten habe ich im Journal beschrieben.</p>
+      </div>
+      <div class="raster">
+        {modell.map(([t, d, h]) => (
+          <a class="kachel" href={h}>
+            <strong>{t}</strong>
+            <span>{d}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap abschnitt stapel-gross" id="werte">
+    <div class="stapel schmal">
+      <p class="eyebrow">Werte</p>
+      <h2>Ganzheitlich. Interdisziplinär. Nachhaltig.</h2>
+      <p>Diese drei Begriffe haben mich während meiner gesamten beruflichen Laufbahn begleitet. Neben vielen anderen Wertbegriffen stechen diese drei für mich heraus. Nicht, weil man ihnen in seiner täglichen Arbeit ständig begegnet, sondern weil sie zum Teil schmerzlich vermisst werden. Werden sie gelebt, findet man in diesem Umfeld oft sehr hohe Zufriedenheit, Vertrauen, Ehrlichkeit und schlussendlich auch wirtschaftlichen Erfolg.</p>
+      <p>Mit triCOMM will ich mit gutem Beispiel vorangehen und aufzeigen, wie man diese drei Werte im täglichen Berufsalltag umsetzen kann. Dazu braucht es einen wiederkehrenden Perspektivenwechsel, Offenheit gegenüber anderen Denkmustern, Verständnis für die Anliegen anderer und den Willen, langfristige Lösungen umzusetzen. Mein Streben richtet sich ausschliesslich auf eine Win-win-Situation aus.</p>
+    </div>
+    <div class="stapel schmal">
+      <h3>Für wen ich arbeite</h3>
+      <p>Mit meinem Angebot spreche ich Menschen und Organisationen an, die sich so beschreiben:</p>
+      <ul class="prosa" style="padding-left: 24px; gap: 10px">
+        <li>Wir wollen Vielfalt und Unterschiede als Inspiration für Neues nutzen.</li>
+        <li>Wir empfinden neue Wege spannender als die bekannten.</li>
+        <li>Wir streben wirtschaftlichen Erfolg auch qualitativ an.</li>
+        <li>Wir sind überzeugt, dass nachhaltiger Erfolg auch Investitionen in Mitarbeitende und Kultur voraussetzt.</li>
+        <li>Wir sind uns unserer Werte bewusst und versuchen, sie als inneren Kompass für unsere Entscheidungen anzuwenden.</li>
+        <li>Wir stufen Nachhaltigkeit und Ganzheitlichkeit als wichtige Werte ein und sind bestrebt, unser tägliches Handeln danach auszurichten.</li>
+        <li>Wir suchen keine Auftragnehmer, wir finden Partner.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="grund" id="netzwerk">
+    <div class="wrap abschnitt stapel-gross">
+      <div class="stapel schmal">
+        <p class="eyebrow">Netzwerk</p>
+        <h2>Zusammenarbeit. Partnerschaft.</h2>
+        <p>Bei Bedarf ziehe ich situationsgerecht die notwendige Expertise hinzu. Mein Netzwerk besteht aus Personen und Organisationen, die mit mir partnerschaftlich verbunden sind und die gleichen Werte teilen.</p>
+      </div>
+      <div class="reihe">
+        <article class="card">
+          <h3>Thomas Grichting</h3>
+          <p style="font-size: 17px">Diplomierter Bergführer SBV, ASGM, IVBV, Ski- und Telemarklehrer in Zermatt.</p>
+        </article>
+        <article class="card">
+          <h3>bso</h3>
+          <p style="font-size: 17px">Berufsverband für Coaching, Supervision und Organisationsberatung. Aktives Mitglied seit 2011.</p>
+          <a class="unten" href="https://www.bso.ch" rel="noopener">bso.ch</a>
+        </article>
+        <article class="card">
+          <h3>Patagonia</h3>
+          <p style="font-size: 17px">Wenn ich mit Kundinnen und Kunden unterwegs bin, trage ich ausschliesslich funktionale Kleidung von Patagonia.</p>
+        </article>
+        <article class="card">
+          <h3>zafra</h3>
+          <p style="font-size: 17px">Papier, das vorher Zucker war. Der Shop der JMTP GmbH, die ich mitgegründet habe.</p>
+          <a class="unten" href="https://www.zafra.ch/" rel="noopener">zafra.ch</a>
+        </article>
+      </div>
+    </div>
+  </section>
+</Base>

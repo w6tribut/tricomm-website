@@ -1,0 +1,29 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('journal')).sort((a, b) => b.data.datum - a.data.datum);
+const namen = { coaching: 'Coaching', consulting: 'Consulting', culture: 'Culture' };
+---
+<Base title="Journal" description="Beiträge von Patrick Tributsch zu Unternehmenskultur, Organisation und Führung.">
+  <section class="grund">
+    <div class="wrap abschnitt stapel schmal" style="margin-left: auto; margin-right: auto">
+      <p class="eyebrow">Journal</p>
+      <h1>Gedanken zu Kultur, Organisation und Führung</h1>
+      <p class="lead">Beiträge aus der Arbeit mit dem Entwicklungsmodell Unternehmenskultur. Ich freue mich, wenn du mit mir in einen Dialog trittst und deine Erfahrungen teilst.</p>
+    </div>
+  </section>
+  <section class="wrap abschnitt">
+    <div class="raster" style="grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px">
+      {posts.map((p) => (
+        <article class="card">
+          <p class="eyebrow"><span class={`dot klein ${p.data.saeule}`}></span>{namen[p.data.saeule]}</p>
+          <h2 style="font-size: 26px; line-height: 1.2">{p.data.titel}</h2>
+          <p style="font-size: 18px">{p.data.beschreibung}</p>
+          <p class="leise">{p.data.datum.toLocaleDateString('de-CH', { day: 'numeric', month: 'long', year: 'numeric' })}</p>
+          <a class="unten" href={`/journal/${p.id}`}>Lesen</a>
+        </article>
+      ))}
+    </div>
+  </section>
+</Base>

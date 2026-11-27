@@ -1,0 +1,56 @@
+---
+import Base from '../../layouts/Base.astro';
+import '@fontsource/fraunces/600.css';
+---
+<Base title="Projekte" description="Eigene Projekte von triCOMM: alpinGURU und Opisometer, beide in der Beta und mit AI-Werkzeugen gebaut. Dazu zafra.ch, der Shop der JMTP GmbH." bild="/img/gipfel.webp">
+  <section class="grund">
+    <div class="wrap abschnitt stapel schmal" style="margin-left: auto; margin-right: auto">
+      <p class="eyebrow">Eigene Projekte</p>
+      <h1>Ich rate nur, was ich selbst mache</h1>
+      <p class="lead">Zwei Apps entstehen bei triCOMM. Beide baue ich mit AI-Werkzeugen, vom ersten Problem bis zur Beta. Sie sind der Ort, an dem ich ausprobiere, was ich anderen empfehle.</p>
+    </div>
+  </section>
+
+  <section class="wrap abschnitt stapel-gross">
+    <div class="reihe">
+      <article class="card dunkel" style="flex: 2 1 460px">
+        <img src="/img/gipfel.webp" alt="Patrick mit Seil und Helm unter einem felsigen Gipfelaufbau" width="768" height="1024" style="width: 100%; height: 300px; object-fit: cover; object-position: center 45%; border-radius: 10px" />
+        <p class="eyebrow">Beta</p>
+        <div style="display: flex; align-items: center; gap: 16px">
+          <img src="/img/alpinguru.svg" alt="" width="64" height="64" />
+          <h2 style="font-size: 34px; color: #fff"><span style="font-weight: 500">alpin</span><span style="font-weight: 800">GURU</span></h2>
+        </div>
+        <p style="color: #e6f0f5">Tourenplanung mit dem Wissen der Profis. So wird jede Schlüsselstelle zur kalkulierbaren Herausforderung.</p>
+        <a class="unten" href="/projekte/alpinguru">Mehr zu alpinGURU</a>
+      </article>
+      <article class="card">
+        <img src="/img/opisometer-route.webp" alt="Opisometer: geplante Schwellenrunde auf der Karte, darunter das Höhenprofil" width="506" height="710" style="width: 100%; height: 340px; object-fit: cover; object-position: center bottom; border-radius: 10px; border: 1px solid var(--linie)" />
+        <p class="eyebrow">Beta</p>
+        <h2 style="font-size: 30px">Opisometer</h2>
+        <p style="font-size: 18px">Trainingsrouten fürs Rennrad. Du sagst, welches Training du absolvieren willst, Opisometer findet die passende Strecke.</p>
+        <a class="unten" href="/projekte/opisometer">Mehr zu Opisometer</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="grund">
+    <div class="wrap zwei abschnitt">
+      <div class="bild">
+        <div style="background: #f3eee2; border-radius: 14px; padding: 28px 28px 18px; display: flex; flex-direction: column; gap: 12px">
+          <div style="display: flex; align-items: baseline; flex-wrap: wrap; gap: 10px">
+            <span style="font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 40px; letter-spacing: -0.6px; color: #1e241c; line-height: 1">zafra</span>
+            <span style="font-size: 15px; color: #4a5246">Papier aus Zuckerrohr</span>
+          </div>
+          <img src="/img/zafra-papier.webp" alt="Zwei Ries Kopierpapier aus Zuckerrohr von zafra, eines natur und eines weiss" width="685" height="361" loading="lazy" style="height: auto; object-fit: contain; mix-blend-mode: multiply; border-radius: 0" />
+        </div>
+      </div>
+      <div class="text stapel">
+        <p class="eyebrow">Verbundenes Unternehmen</p>
+        <h2>zafra.ch</h2>
+        <p>Papier, das vorher Zucker war. Die Zuckerrohrernte heisst zafra. Was danach übrig bleibt, wird Papier: Kopierpapier in natur oder weiss, Couverts und ein Notizbuch.</p>
+        <p>Den Shop betreibt die JMTP GmbH, die ich mitgegründet habe. Sie hat per 1. Januar 2021 alle E-Commerce-Dienstleistungen und Plattformen von triCOMM übernommen.</p>
+        <div><a class="btn ghost" href="https://www.zafra.ch/" rel="noopener">zafra.ch besuchen</a></div>
+      </div>
+    </div>
+  </section>
+</Base>

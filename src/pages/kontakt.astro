@@ -1,0 +1,105 @@
+---
+import Base from '../layouts/Base.astro';
+import { kontakt } from '../data/site.js';
+---
+<Base title="Kontakt" description="Kontakt zu Patrick Tributsch, triCOMM GmbH in Hünikon. Das erste Gespräch ist kostenlos und unverbindlich." ohneFuss>
+  <section class="grund">
+    <div class="wrap abschnitt" style="display: flex; flex-wrap: wrap; gap: 56px">
+      <div class="stapel" style="flex: 999 1 460px; min-width: 0">
+        <p class="eyebrow">Kontakt</p>
+        <h1>Reden wir.</h1>
+        <p class="lead">Das erste Gespräch ist kostenlos und unverbindlich. Schreib mir, worum es geht, und ich melde mich bei dir.</p>
+
+        <form class="formular" id="kontaktformular" method="post" action="/api/contact" novalidate>
+          <label>Name
+            <input type="text" name="name" autocomplete="name" required />
+          </label>
+          <label>E-Mail
+            <input type="email" name="email" autocomplete="email" required />
+          </label>
+          <label>Telefon (freiwillig)
+            <input type="tel" name="telefon" autocomplete="tel" />
+          </label>
+          <label>Worum geht es?
+            <select name="thema" id="thema">
+              <option value="">Bitte wählen</option>
+              <option>Coaching</option>
+              <option>Walking. Talking. Coaching.</option>
+              <option>Consulting</option>
+              <option>Culture</option>
+              <option>Schulung</option>
+              <option>Startup</option>
+              <option>Digitalisierung</option>
+              <option>Artificial Intelligence</option>
+              <option>Prozessoptimierung</option>
+              <option>Etwas anderes</option>
+            </select>
+          </label>
+          <label>Deine Nachricht
+            <textarea name="nachricht" required></textarea>
+          </label>
+          <label class="falle" aria-hidden="true">Bitte leer lassen
+            <input type="text" name="firma_website" tabindex="-1" autocomplete="off" />
+          </label>
+          <div><button class="btn" type="submit">Nachricht senden</button></div>
+          <p class="leise">Deine Angaben verwende ich nur, um dir zu antworten. Mehr dazu im <a href="/datenschutz">Datenschutz</a>.</p>
+          <div id="meldung" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+
+      <aside class="stapel" style="flex: 1 1 280px">
+        <img class="rund" src="/img/portrait.webp" alt="Patrick Tributsch" width="128" height="128" />
+        <h2 style="font-size: 30px">Patrick Tributsch</h2>
+        <address style="font-style: normal; line-height: 1.8">
+          triCOMM GmbH<br />{kontakt.strasse}<br />{kontakt.ort}<br />
+          <a href={`tel:${kontakt.telLink}`}>{kontakt.tel}</a><br />
+          <a href={`mailto:${kontakt.mail}`}>{kontakt.mail}</a>
+        </address>
+        <p class="leise">Termine bei dir, bei mir in Hünikon, in Winterthur oder Zürich, online oder draussen.</p>
+        <a href="https://www.linkedin.com/company/tricomm-gmbh" rel="noopener">triCOMM auf LinkedIn</a>
+      </aside>
+    </div>
+  </section>
+
+  <script is:inline define:vars={{ mail: kontakt.mail }}>
+    const form = document.getElementById('kontaktformular');
+    const meldung = document.getElementById('meldung');
+    const thema = new URLSearchParams(location.search).get('thema');
+    if (thema) {
+      const sel = document.getElementById('thema');
+      const opt = [...sel.options].find((o) => o.text === thema);
+      if (opt) sel.value = opt.value || opt.text;
+    }
+    const zeige = (text, fehler) => {
+      meldung.className = 'meldung' + (fehler ? ' fehler' : '');
+      meldung.textContent = text;
+    };
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!form.reportValidity()) return;
+      const daten = Object.fromEntries(new FormData(form));
+      const knopf = form.querySelector('button');
+      knopf.disabled = true;
+      zeige('Nachricht wird gesendet …');
+      try {
+        const r = await fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(daten) });
+        const j = await r.json().catch(() => ({}));
+        if (r.ok && j.ok) {
+          form.reset();
+          zeige('Danke für deine Nachricht. Ich melde mich bei dir.');
+          if (window.va) window.va('event', { name: 'Kontaktformular gesendet' });
+        } else if (j.fallback) {
+          const betreff = encodeURIComponent('Anfrage über tricomm.ch' + (daten.thema ? ': ' + daten.thema : ''));
+          const text = encodeURIComponent(daten.nachricht + '\n\n' + daten.name + (daten.telefon ? '\n' + daten.telefon : ''));
+          zeige('Dein Mailprogramm öffnet sich mit deiner Nachricht. Falls nicht, schreib mir direkt an ' + mail + '.');
+          location.href = 'mailto:' + mail + '?subject=' + betreff + '&body=' + text;
+        } else {
+          zeige(j.fehler || 'Das hat nicht geklappt. Schreib mir bitte direkt an ' + mail + '.', true);
+        }
+      } catch (err) {
+        zeige('Das hat nicht geklappt. Schreib mir bitte direkt an ' + mail + '.', true);
+      }
+      knopf.disabled = false;
+    });
+  </script>
+</Base>

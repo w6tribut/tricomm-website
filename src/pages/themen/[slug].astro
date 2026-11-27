@@ -1,0 +1,67 @@
+---
+import Base from '../../layouts/Base.astro';
+import { themen, saeulen } from '../../data/site.js';
+
+export function getStaticPaths() {
+  return themen.map((t) => ({ params: { slug: t.slug }, props: { t } }));
+}
+const { t } = Astro.props;
+const andere = themen.filter((x) => x.slug !== t.slug);
+---
+<Base title={t.name} description={t.kurz} bild={t.bild}>
+  <section class="grund">
+    <div class="wrap zwei abschnitt">
+      <div class="text stapel">
+        <p class="eyebrow">Thema</p>
+        <h1>{t.name}</h1>
+        <p class="lead">{t.lead}</p>
+        <div><a class="btn" href={`/kontakt?thema=${encodeURIComponent(t.name)}`}>Gespräch vereinbaren</a></div>
+      </div>
+      <div class="bild"><img src={t.bild} alt={t.bildAlt} width="768" height="1024" /></div>
+    </div>
+  </section>
+
+  <section class="wrap abschnitt">
+    <div class="schmal stapel" style="margin: 0 auto">
+      {t.absaetze.map((a) => <p>{a}</p>)}
+    </div>
+  </section>
+
+  <section class="grund">
+    <div class="wrap abschnitt stapel-gross">
+      <div class="stapel schmal" style="gap: 12px">
+        <p class="eyebrow">Formen</p>
+        <h2>So arbeiten wir an {t.name}</h2>
+      </div>
+      <div class="raster" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px">
+        {t.formen.map(([form, text]) => (
+          <article class="card">
+            <p class="eyebrow"><span class={`dot klein ${form.saeule}`}></span>{saeulen[form.saeule].name}</p>
+            <h3>{form.name}</h3>
+            <p style="font-size: 18px">{text}</p>
+            <a class="unten" href={form.href}>Mehr dazu</a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap abschnitt stapel">
+    <p class="lead schmal">{t.beleg.text}</p>
+    <div><a class="btn ghost" href={t.beleg.href}>{t.beleg.label}</a></div>
+  </section>
+
+  <section class="blau">
+    <div class="wrap abschnitt stapel-gross" style="gap: 36px">
+      <h2>Weitere Themen</h2>
+      <div class="raster">
+        {andere.map((x) => (
+          <a class="kachel" href={`/themen/${x.slug}`}>
+            <strong>{x.name}</strong>
+            <span>{x.kurz}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>
