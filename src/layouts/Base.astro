@@ -11,7 +11,7 @@ import '../styles/global.css';
 import { kontakt } from '../data/site.js';
 
 const { title, description, bild = '/img/weg.webp', ohneFuss = false } = Astro.props;
-const pfad = Astro.url.pathname.replace(/\/$/, '') || '/';
+const pfad = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '').replace(/\/$/, '') || '/';
 const voll = title ? `${title} | triCOMM` : 'triCOMM | Coaching. Consulting. Culture.';
 const nav = [
   ['/coaching', 'Coaching'],
