@@ -20,7 +20,9 @@ Denn auch heute noch drehen sich viele Firmen lieber vor der Unternehmenskultur 
 
 In Krisenzeiten wie diesen, in welchen man von Zuhause aus selbstbestimmt an einem Strick mit seinen Teamkollegen ziehen sollte, funktionieren die alten Führungskonzepte nicht mehr. Aber neue Zusammenarbeitsformen und Technologien einfach so einzuführen, wird nur bedingt funktionieren. Die Unternehmenskultur muss bereit sein, einen solchen Wandel mitzutragen.
 
-Organisationsberatung fängt bei uns deshalb immer zuerst mit einer Kulturdiagnose an. Dabei wenden wir unser eigenes Entwicklungsmodell an, das sich an das Organisationskultur Modell von Denison anlehnt, aber durch unsere langjährige Beratungserfahrung in einigen Kernbereichen ganz entscheidend davon abweicht.
+Organisationsberatung fängt bei uns deshalb immer zuerst mit einer Kulturdiagnose an. Dabei wenden wir unser eigenes Entwicklungsmodell an, das sich an das Organisationskultur Modell von Denison anlehnt, aber durch unsere langjährige Beratungserfahrung in einigen Kernbereichen ganz entscheidend davon abweicht:
+
+![Entwicklungsmodell Unternehmenskultur mit den vier Quadranten Wir wollen, Wir sollen, Wir dürfen und Wir können](/img/entwicklungsmodell.webp)
 
 In den kommenden Wochen werden wir nun eine Serie an Posts publizieren und unser Entwicklungsmodell im Detail vorstellen. Folgen Sie uns also weiterhin und verpassen damit keinen weiteren Post.
 

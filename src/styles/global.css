@@ -28,9 +28,9 @@ a { color: var(--blau); text-underline-offset: 3px; }
 a:hover { color: #002c45; }
 :focus-visible { outline: 3px solid var(--petrol); outline-offset: 3px; }
 
-.wrap { max-width: 1160px; margin: 0 auto; padding: 0 32px; }
+.wrap { max-width: 1160px; margin-inline: auto; padding-inline: 32px; }
 .schmal { max-width: 760px; }
-.abschnitt { padding: 88px 0; }
+.abschnitt { padding-block: 88px; }
 .grund { background: var(--grund); }
 .blau { background: var(--blau); color: #fff; }
 .blau h1, .blau h2, .blau h3 { color: #fff; }
@@ -87,7 +87,7 @@ a:hover { color: #002c45; }
 .tabellen-box { overflow-x: auto; }
 
 .kopf { border-bottom: 1px solid var(--linie); background: #fff; position: sticky; top: 0; z-index: 10; }
-.kopf .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding-top: 14px; padding-bottom: 14px; }
+.kopf .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding-block: 14px; }
 .marke { display: flex; align-items: center; gap: 12px; text-decoration: none; font-family: var(--kopf); font-size: 30px; color: var(--blau); }
 .marke img { width: 44px; height: 44px; }
 .marke .tri { font-weight: 300; }
@@ -99,8 +99,8 @@ a:hover { color: #002c45; }
 
 .fuss { background: var(--blau); color: #fff; }
 .fuss a { color: #fff; }
-.fuss .oben { padding: 80px 0 56px; display: flex; flex-wrap: wrap; gap: 48px; justify-content: space-between; }
-.fuss .unten-zeile { padding: 20px 0 28px; border-top: 1px solid #2e6a8c; display: flex; flex-wrap: wrap; gap: 24px; font-size: 15px; }
+.fuss .oben { padding-block: 80px 56px; display: flex; flex-wrap: wrap; gap: 48px; justify-content: space-between; }
+.fuss .unten-zeile { padding-block: 20px 28px; border-top: 1px solid #2e6a8c; display: flex; flex-wrap: wrap; gap: 24px; font-size: 15px; }
 .fuss .unten-zeile a { color: #e6f0f5; }
 .fuss h2 { color: #fff; font-size: clamp(40px, 5vw, 56px); font-weight: 800; }
 .rund { width: 128px; height: 128px; border-radius: 50%; object-fit: cover; border: 4px solid var(--gruen); }
@@ -119,8 +119,12 @@ a:hover { color: #002c45; }
 
 @media (max-width: 720px) {
   body { font-size: 18px; }
-  .abschnitt { padding: 60px 0; }
-  .wrap { padding: 0 20px; }
+  .abschnitt { padding-block: 56px; }
+  .wrap { padding-inline: 20px; }
+  .nav { gap: 2px 18px; }
+  .nav a { font-size: 16px; padding: 6px 0; }
+  .marke { font-size: 26px; }
+  .zwei { gap: 32px; }
   .bild img { height: 320px; }
   .kopf { position: static; }
   .tabelle th { width: 120px; }

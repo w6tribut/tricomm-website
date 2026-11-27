@@ -15,8 +15,8 @@ const diagnose = [
 ];
 const modell = [
   ['Wir wollen', 'Vision, Strategie, Struktur', '/journal/die-vision-in-der-krise'],
-  ['Werte, Zusammenarbeit, Kommunikation', 'Was auf Vision, Strategie und Struktur aufbaut', '/journal/kulturrevolution-in-12-schritten'],
-  ['Wir dürfen', 'Kompetenzen, Befähigung, Engagement', '/journal/wir-duerfen-entfesseln'],
+  ['Wir sollen', 'Werte, Kommunikation, Zusammenarbeit', '/journal/kulturrevolution-in-12-schritten'],
+  ['Wir dürfen', 'Kompetenz, Befähigung, Engagement', '/journal/wir-duerfen-entfesseln'],
   ['Wir können', 'Lernfähigkeit, Veränderungswille, Umsetzungsstärke', '/journal/kultur-als-erfolgsfaktor'],
 ];
 ---
@@ -113,14 +113,20 @@ const modell = [
         <h2>Vier Quadranten, zwölf Handlungsfelder</h2>
         <p>Das Modell lehnt sich an das Organisationskultur-Modell von Denison an, weicht aber durch langjährige Beratungserfahrung in einigen Kernbereichen entscheidend davon ab. Jeden Quadranten habe ich im Journal beschrieben.</p>
       </div>
-      <div class="raster">
-        {modell.map(([t, d, h]) => (
-          <a class="kachel" href={h}>
-            <strong>{t}</strong>
-            <span>{d}</span>
-          </a>
-        ))}
+      <div class="zwei" style="align-items: stretch">
+        <figure style="flex: 1 1 420px; min-width: 0; margin: 0; background: #fff; border-radius: 14px; padding: 24px; display: flex; align-items: center; justify-content: center">
+          <img src="/img/entwicklungsmodell.webp" alt="Entwicklungsmodell Unternehmenskultur als Kreis mit vier Quadranten: Wir wollen mit Vision, Strategie und Struktur. Wir sollen mit Werten, Kommunikation und Zusammenarbeit. Wir dürfen mit Kompetenz, Befähigung und Engagement. Wir können mit Lernfähigkeit, Veränderungswille und Umsetzungsstärke. Die oberen zwei Quadranten wirken von oben nach unten, die unteren zwei von unten nach oben." width="1455" height="1238" loading="lazy" />
+        </figure>
+        <div class="raster" style="flex: 1 1 420px; min-width: 0; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); align-content: center">
+          {modell.map(([t, d, h]) => (
+            <a class="kachel" href={h}>
+              <strong>{t}</strong>
+              <span>{d}</span>
+            </a>
+          ))}
+        </div>
       </div>
+      <p class="leise" style="color: #b8cbd6">«Wir wollen» und «Wir sollen» werden von oben vorgegeben. «Wir dürfen» und «Wir können» entstehen von unten.</p>
     </div>
   </section>
 
