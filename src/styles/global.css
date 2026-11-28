@@ -68,6 +68,7 @@ a:hover { color: #002c45; }
 
 .card { flex: 1 1 300px; min-width: 0; background: #fff; border-radius: 14px; padding: 32px; display: flex; flex-direction: column; gap: 16px; box-shadow: 0 1px 2px rgba(11, 43, 61, 0.08), 0 8px 24px rgba(11, 43, 61, 0.06); }
 .card ul { padding-left: 20px; font-size: 17px; line-height: 1.6; }
+@media (min-width: 700px) { #saeulen .card > p { min-height: 3.2em; } }
 .card ul.wahl { list-style: none; padding-left: 0; display: flex; flex-direction: column; gap: 10px; }
 .wahl label { display: flex; gap: 12px; align-items: flex-start; cursor: pointer; }
 .wahl input { flex: none; width: 22px; height: 22px; margin: 3px 0 0; accent-color: var(--blau); cursor: pointer; }
