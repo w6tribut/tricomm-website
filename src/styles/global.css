@@ -77,9 +77,9 @@ a:hover { color: #002c45; }
 .card .unten { margin-top: auto; font-weight: 700; font-size: 17px; }
 .card.dunkel { background: var(--blau-dunkel); color: #fff; }
 .card.dunkel h3, .card.dunkel a { color: #fff; }
-.kachel { display: flex; flex-direction: column; gap: 10px; background: var(--blau-mittel); border-radius: 14px; padding: 28px; text-decoration: none; color: #fff; }
+.kachel { display: flex; flex-direction: column; gap: 10px; background: var(--blau-mittel); border-radius: 14px; padding: 28px; min-width: 0; text-decoration: none; color: #fff; }
 .kachel:hover { background: #136a9b; color: #fff; }
-.kachel strong { font-family: var(--kopf); font-size: 26px; font-weight: 700; }
+.kachel strong { font-family: var(--kopf); font-size: clamp(19px, 1.6vw, 22px); font-weight: 700; hyphens: auto; overflow-wrap: anywhere; }
 .kachel span { font-size: 17px; line-height: 1.5; color: #e6f0f5; }
 .raster { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
 
