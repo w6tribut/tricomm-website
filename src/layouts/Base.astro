@@ -78,10 +78,10 @@ const kanonisch = new URL(pfad, Astro.site).href;
               <a class="btn ghost" href={`tel:${kontakt.telLink}`}>{kontakt.tel}</a>
             </div>
           </div>
-          <address style="flex: 1 1 240px; font-style: normal; font-size: 17px; line-height: 1.7; color: #e6f0f5">
-            <img src="/img/logo-hell.png" alt="triCOMM" width="453" height="512" loading="lazy" style="display: block; width: 64px; height: auto; margin-bottom: 14px" />
-            triCOMM GmbH<br />{kontakt.strasse}<br />{kontakt.ort}<br />
-            <a href={`mailto:${kontakt.mail}`}>{kontakt.mail}</a>
+          <address style="flex: 1 1 300px; display: flex; align-items: center; gap: 22px; font-style: normal; font-size: 17px; line-height: 1.7; color: #e6f0f5">
+            <img src="/img/logo-hell.png" alt="triCOMM" width="453" height="512" loading="lazy" style="display: block; flex: none; height: 6.8em; width: auto" />
+            <span>triCOMM GmbH<br />{kontakt.strasse}<br />{kontakt.ort}<br />
+            <a href={`mailto:${kontakt.mail}`}>{kontakt.mail}</a></span>
           </address>
         </div>
       )}
