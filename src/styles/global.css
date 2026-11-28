@@ -82,6 +82,7 @@ a:hover { color: #002c45; }
 .kachel strong { font-family: var(--kopf); font-size: clamp(19px, 1.6vw, 22px); font-weight: 700; hyphens: auto; overflow-wrap: anywhere; }
 .kachel span { font-size: 17px; line-height: 1.5; color: #e6f0f5; }
 .raster { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+.raster.drei { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
 
 .prosa { display: flex; flex-direction: column; gap: 20px; }
 .prosa h2 { margin-top: 28px; font-size: clamp(26px, 3vw, 36px); }

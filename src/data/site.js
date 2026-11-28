@@ -117,3 +117,9 @@ export const prozess = [
   ['Review', 'Zielerreichung kontrollieren. Erfolgsmessung, Aufwand und Hürden. Ableitung neuer Handlungsschritte.'],
   ['Abschluss', 'Gegenseitiges Feedback. Bewertung des Prozesses. Formale Beendigung des Kontrakts.'],
 ];
+
+// Kacheln ohne eigene Themenseite. Die Detailseiten folgen spaeter.
+export const themenWeitere = [
+  { name: 'Schulungen', kurz: 'Schulungskonzepte erarbeiten und die Schulung auf Wunsch gleich selbst halten.', href: '/kontakt?thema=Schulung' },
+  { name: 'Finanzielle Führung', kurz: 'Zahlen verstehen und damit führen. Mit einem Master in Corporate Finance.', href: '/kontakt?thema=Finanzielle%20F%C3%BChrung' },
+];

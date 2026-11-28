@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { themen } from '../data/site.js';
+import { themen, themenWeitere } from '../data/site.js';
 import { getCollection } from 'astro:content';
 import '@fontsource/fraunces/600.css';
 
@@ -77,9 +77,15 @@ const namen = { coaching: 'Coaching', consulting: 'Consulting', culture: 'Cultur
         <p class="eyebrow">Consulting</p>
         <h2>Woran wir arbeiten können</h2>
       </div>
-      <div class="raster">
+      <div class="raster drei">
         {themen.map((t) => (
           <a class="kachel" href={`/themen/${t.slug}`}>
+            <strong>{t.name}</strong>
+            <span>{t.kurz}</span>
+          </a>
+        ))}
+        {themenWeitere.map((t) => (
+          <a class="kachel" href={t.href}>
             <strong>{t.name}</strong>
             <span>{t.kurz}</span>
           </a>

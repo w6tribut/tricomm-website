@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { themen, prozess } from '../data/site.js';
+import { themen, prozess, themenWeitere } from '../data/site.js';
 ---
 <Base title="Consulting" description="Beratungsmandat, Projektmanagement, Verwaltungsratsmandat und Schulung im Mandat. Organisationsberatung beginnt bei triCOMM immer mit einer Kulturdiagnose." bild="/img/firn.webp">
   <section class="grund">
@@ -59,9 +59,15 @@ import { themen, prozess } from '../data/site.js';
         <p class="eyebrow">Themen</p>
         <h2>Woran wir arbeiten können</h2>
       </div>
-      <div class="raster">
+      <div class="raster drei">
         {themen.map((t) => (
           <a class="kachel" href={`/themen/${t.slug}`}>
+            <strong>{t.name}</strong>
+            <span>{t.kurz}</span>
+          </a>
+        ))}
+        {themenWeitere.map((t) => (
+          <a class="kachel" href={t.href}>
             <strong>{t.name}</strong>
             <span>{t.kurz}</span>
           </a>
