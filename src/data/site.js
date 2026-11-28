@@ -8,8 +8,8 @@ export const kontakt = {
 };
 
 export const saeulen = {
-  coaching: { name: 'Coaching', fuer: 'Für dich als Person und als Team.', href: '/coaching' },
-  consulting: { name: 'Consulting', fuer: 'Für dein Vorhaben.', href: '/consulting' },
+  coaching: { name: 'Coaching', fuer: 'Für dich als Person und das Team.', href: '/coaching' },
+  consulting: { name: 'Consulting', fuer: 'Für Strategie, Prozesse und Projekte.', href: '/consulting' },
   culture: { name: 'Culture', fuer: 'Für dein Unternehmen.', href: '/culture' },
 };
 
