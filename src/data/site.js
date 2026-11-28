@@ -8,9 +8,9 @@ export const kontakt = {
 };
 
 export const saeulen = {
-  coaching: { name: 'Coaching', fuer: 'Für dich als Person.', href: '/coaching' },
-  consulting: { name: 'Consulting', fuer: 'Für dein Unternehmen.', href: '/consulting' },
-  culture: { name: 'Culture', fuer: 'Für euch als Team.', href: '/culture' },
+  coaching: { name: 'Coaching', fuer: 'Für dich als Person und als Team.', href: '/coaching' },
+  consulting: { name: 'Consulting', fuer: 'Für dein Vorhaben.', href: '/consulting' },
+  culture: { name: 'Culture', fuer: 'Für dein Unternehmen.', href: '/culture' },
 };
 
 export const formen = [
@@ -20,7 +20,7 @@ export const formen = [
   { name: 'Projektmanagement', saeule: 'consulting', href: '/consulting#projektmanagement' },
   { name: 'Verwaltungsratsmandat', saeule: 'consulting', href: '/consulting#verwaltungsrat' },
   { name: 'Schulung im Mandat', saeule: 'consulting', href: '/consulting#schulung' },
-  { name: 'Teamentwicklung draussen', saeule: 'culture', href: '/culture#teamentwicklung' },
+  { name: 'Teamentwicklung draussen', saeule: 'coaching', href: '/coaching#teamentwicklung' },
   { name: 'Kulturdiagnose', saeule: 'culture', href: '/culture#kulturdiagnose' },
 ];
 

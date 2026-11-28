@@ -1,14 +1,18 @@
 ---
 import Base from '../layouts/Base.astro';
 import { prozess } from '../data/site.js';
+
+const erlebnis = ['Eintreffen bei der Kletterhalle', 'Übergabe und Anpassung Klettermaterial', 'Zielsetzung Teamentwicklung', 'Einführung der Kletterregeln, Seil-Kommandos und Sichern', 'Seilteams bilden', 'Sich innerhalb der Teams mit der Sicherungsmethode vertraut machen', 'Klettern im Team, Teams sichern sich selbst', 'Seilparcours', 'Review Erlebnis', 'Feedback und Abschluss Teamentwicklung'];
+const natur1 = ['Anreise mit ÖV', 'Übergabe und Anpassung Material, Rucksackcheck', 'Schneeschuhwanderung Teil I', 'Zwischenverpflegung', 'Klettersteig', 'Schneeschuhwanderung Teil II', 'Mittagessen', 'Schneeiglu bauen', 'Gemeinsam Nachtessen kochen und essen', 'Review und Feedback 1. Tag', 'Gemütliches Beisammensein', 'Übernachtung im Schneeiglu'];
+const natur2 = ['Gemeinsames Frühstück', 'Input Partner oder Auftraggeber', 'Übergabe Material und Rucksackcheck', 'Schneeschuhwanderung Teil III', 'Review und Feedback 2. Tag', 'Abschluss Teamentwicklung', 'Rückreise mit ÖV'];
 ---
-<Base title="Coaching" description="Einzelcoaching, Gruppencoaching und Supervision mit Patrick Tributsch. Im Büro, online oder draussen in der Natur." bild="/img/spur.webp">
+<Base title="Coaching" description="Einzelcoaching, Teamcoaching und Teamentwicklung draussen mit Patrick Tributsch. Im Büro, online oder in der Natur." bild="/img/spur.webp">
   <section class="grund">
     <div class="wrap zwei abschnitt">
       <div class="text stapel">
         <p class="eyebrow"><span class="dot klein coaching"></span>Coaching</p>
-        <h1>Einzelcoaching. Gruppencoaching. Supervision.</h1>
-        <p class="lead">Ich unterstütze und begleite dich als neutraler, aber hinterfragender Gesprächspartner.</p>
+        <h1>Einzelcoaching. Teamcoaching. Supervision.</h1>
+        <p class="lead">Für dich als Person und als Team. Ich unterstütze und begleite dich als neutraler, aber hinterfragender Gesprächspartner.</p>
         <div><a class="btn" href="/kontakt">Kostenlose Erstbesprechung</a></div>
       </div>
       <div class="bild"><img src="/img/spur.webp" alt="Aufstiegsspur im Schnee in einem Hochtal, im Vordergrund der Schatten eines Skitourengängers" width="768" height="1024" /></div>
@@ -38,6 +42,69 @@ import { prozess } from '../data/site.js';
       <ol class="schritte schmal">
         {prozess.map(([t, d]) => <li><div><strong>{t}.</strong> {d}</div></li>)}
       </ol>
+    </div>
+  </section>
+
+  <section class="wrap abschnitt stapel-gross" id="teamentwicklung">
+    <div class="stapel schmal">
+      <p class="eyebrow">Teamcoaching und Teamentwicklung draussen</p>
+      <h2>Erlebnis. Natur. Dynamik.</h2>
+      <p>Ich biete massgeschneiderte Teamentwicklungen an, welche gemeinsame Erlebnisse kreieren, Lernen durch Erfahren ermöglichen und die Teamdynamik spürbar werden lassen. Ich lasse euch mit dem Erlebten nicht alleine, sondern begleite euch durch den gesamten Veränderungsprozess.</p>
+      <ul class="prosa" style="padding-left: 24px; gap: 10px">
+        <li>Du hast gerade ein neues Team übernommen und möchtest eine Standortbestimmung mit dem Team durchführen?</li>
+        <li>Das gegenseitige Vertrauen in deinem Team könnte verbessert werden?</li>
+        <li>Dein Team arbeitet seit mehreren Jahren zusammen und es haben sich einige Eigenheiten eingeschlichen, welche die Effizienz der Zusammenarbeit verschlechtern?</li>
+      </ul>
+    </div>
+    <div class="reihe">
+      <article class="card">
+        <h3>Teamerlebnis</h3>
+        <ul>
+          <li>Sich gegenseitig blind vertrauen.</li>
+          <li>Vier Hände arbeiten schneller als zwei.</li>
+          <li>Nur als Team kann man weit gehen.</li>
+          <li>Versteckte Talente sichtbar machen.</li>
+        </ul>
+        <p style="font-size: 17px">Ich setze die gewünschten Entwicklungsthemen oder den Unternehmenskontext (Projekt, Organisation, Strategie oder Vision) in greifbare Handlungen und Erlebnisse um.</p>
+      </article>
+      <article class="card">
+        <h3>Natur</h3>
+        <p style="font-size: 17px">Die Natur dient uns als Entwicklungsfeld, in dem wir Alltagssituationen im Team unter einfachen Verhältnissen nachahmen können.</p>
+        <p style="font-size: 17px">Es braucht kein Vorwissen, der Fokus kann ganz gezielt auf den gewünschten Entwicklungsbereich gelegt werden.</p>
+      </article>
+      <article class="card">
+        <h3>Teamdynamik</h3>
+        <p style="font-size: 17px">Die Nachhaltigkeit einer Teamentwicklung kann nur sichergestellt werden, wenn man sich am Ende auch kritisch mit der Teamdynamik auseinandersetzt.</p>
+        <p style="font-size: 17px">Sich gegenseitig Feedback geben, das Erlebte nochmals Revue passieren lassen und für sich festhalten, was man Positives wie Negatives mitnimmt, ist der Motor, der die Veränderung antreibt.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="grund">
+    <div class="wrap abschnitt stapel-gross">
+      <div class="stapel schmal">
+        <p class="eyebrow">Zwei Beispiele</p>
+        <h2>So sieht das konkret aus</h2>
+        <p>Beide Abläufe wurden real durchgeführt. Anpassungen an eure Bedürfnisse (Zeitbedarf, Anzahl Teilnehmende, Örtlichkeit, Erlebnis) sind jederzeit möglich.</p>
+      </div>
+      <div class="reihe">
+        <article class="card" style="flex: 1 1 380px">
+          <p class="eyebrow">Beispiel: Erlebnis</p>
+          <h3>Vier Stunden in der Kletterhalle</h3>
+          <p class="leise">12 Teilnehmende, 2 Trainer, Klettermaterial inklusive</p>
+          <ol style="padding-left: 22px; font-size: 17px; line-height: 1.6">{erlebnis.map((e) => <li>{e}</li>)}</ol>
+        </article>
+        <article class="card" style="flex: 1 1 380px">
+          <p class="eyebrow">Beispiel: Natur</p>
+          <h3>Zwei Tage mit Schneeschuhen und Iglu</h3>
+          <p class="leise">8 Teilnehmende, 2 Trainer, Schneeschuhe, Klettersteig-Material und Verpflegung inklusive</p>
+          <p style="font-size: 17px"><strong>1. Tag</strong></p>
+          <ol style="padding-left: 22px; font-size: 17px; line-height: 1.6">{natur1.map((e) => <li>{e}</li>)}</ol>
+          <p style="font-size: 17px"><strong>2. Tag</strong></p>
+          <ol style="padding-left: 22px; font-size: 17px; line-height: 1.6">{natur2.map((e) => <li>{e}</li>)}</ol>
+        </article>
+      </div>
+      <p>Nimm mit mir Kontakt auf. Ich erstelle euch gerne ein auf eure Bedürfnisse zugeschnittenes Angebot.</p>
     </div>
   </section>
 

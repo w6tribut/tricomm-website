@@ -6,10 +6,10 @@
   "redirects": [
     { "source": "/angebot", "destination": "/#saeulen", "permanent": true },
     { "source": "/einzel-und-gruppencoaching", "destination": "/coaching", "permanent": true },
-    { "source": "/teamentwicklung", "destination": "/culture#teamentwicklung", "permanent": true },
+    { "source": "/teamentwicklung", "destination": "/coaching#teamentwicklung", "permanent": true },
     { "source": "/organisationsberatung", "destination": "/consulting", "permanent": true },
-    { "source": "/bsp-erlebnis", "destination": "/culture#teamentwicklung", "permanent": true },
-    { "source": "/bsp-natur", "destination": "/culture#teamentwicklung", "permanent": true },
+    { "source": "/bsp-erlebnis", "destination": "/coaching#teamentwicklung", "permanent": true },
+    { "source": "/bsp-natur", "destination": "/coaching#teamentwicklung", "permanent": true },
     { "source": "/unsere-kunden", "destination": "/culture#werte", "permanent": true },
     { "source": "/ueber-uns", "destination": "/ueber-mich", "permanent": true },
     { "source": "/unsere-werte", "destination": "/culture#werte", "permanent": true },
