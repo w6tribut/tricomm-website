@@ -123,8 +123,15 @@ Deno.serve(async (req: Request) => {
       if (!antwortenGueltig(b.antworten)) return antwort(400, { ok: false, fehler: 'Die Antworten sind unvollständig.' });
       const seit = new Date(Date.now() - 24 * 3600 * 1000).toISOString();
       const heute = await db.from('kulturtest_anfragen').select('id', { count: 'exact', head: true }).is('email', null).gte('erstellt_am', seit);
-      if ((heute.count || 0) < MAX_ANONYM_PRO_TAG) await db.from('kulturtest_anfragen').insert({ antworten: b.antworten, werte: auswerten(b.antworten) });
-      return antwort(200, { ok: true });
+      if (heute.error) console.error('kulturtest anonym zaehlen', heute.error);
+      let gespeichert = false;
+      if ((heute.count || 0) < MAX_ANONYM_PRO_TAG) {
+        const eintrag = await db.from('kulturtest_anfragen').insert({ antworten: b.antworten, werte: auswerten(b.antworten) });
+        if (eintrag.error) console.error('kulturtest anonym speichern', eintrag.error);
+        else gespeichert = true;
+      }
+      // Das Resultat zeigt die Seite selbst. Ein Speicherfehler soll die Person nicht aufhalten, steht aber im Protokoll.
+      return antwort(200, { ok: true, gespeichert });
     }
 
     if (b.aktion === 'start') {
@@ -139,7 +146,8 @@ Deno.serve(async (req: Request) => {
 
       // Ohne Mailversand: Antworten ohne Adresse speichern, die Seite zeigt das Resultat direkt.
       if (!Deno.env.get('RESEND_API_KEY')) {
-        await db.from('kulturtest_anfragen').insert({ antworten: b.antworten, werte });
+        const eintrag = await db.from('kulturtest_anfragen').insert({ antworten: b.antworten, werte });
+        if (eintrag.error) console.error('kulturtest ohne Mail speichern', eintrag.error);
         return antwort(200, { ok: false, ohneMail: true });
       }
 

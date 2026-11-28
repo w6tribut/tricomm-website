@@ -130,7 +130,8 @@ import { kontakt } from '../data/site.js';
   .kt-karte { position: relative; background: #fff; border-radius: 14px; padding: 24px; box-shadow: 0 1px 2px rgba(11, 43, 61, 0.08), 0 8px 24px rgba(11, 43, 61, 0.06); }
   .kt-karte.kt-rand { box-shadow: none; border: 1px solid var(--linie); }
   .kt-marke { position: absolute; top: 14px; left: 16px; font-size: 14px; background: var(--grund); border-radius: 999px; padding: 2px 12px; color: var(--text-leise); }
-  .kt-web { width: 100%; height: auto; display: block; }
+  .kt-web { width: 100%; height: auto; display: block; overflow: visible; }
+  @media (max-width: 600px) { .kt-web .kt-achse { font-size: 27px; } .kt-web text:not(.kt-achse) { font-size: 20px; } }
   .kt-achse { font-family: var(--kopf); }
   .kt-fakten { gap: 32px; font-size: 17px; color: var(--text-leise); }
   .kt-fakten .zahl { display: block; font-size: 44px; color: var(--blau); }
