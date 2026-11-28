@@ -39,7 +39,7 @@ export const themen = [
       'Ich weiss deshalb, wie sich die Fragen anfühlen, die am Anfang stehen: Was ist das eigentliche Problem? Was bauen wir zuerst? Wer macht was, wenn alle alles machen? Und wie bleibt ein Gründerteam ein Team, wenn es eng wird?',
     ],
     formen: [
-      [f('Einzel- und Gruppencoaching'), 'Für Gründerinnen und Gründer, die einen Gesprächspartner von aussen brauchen.'],
+      [f('Einzel- und Gruppencoaching'), 'Für Gründer:innen, die einen Gesprächspartner von aussen brauchen.'],
       [f('Beratungsmandat'), 'Für Geschäftsmodell, Aufbau und die nächsten Schritte.'],
       [f('Projektmanagement'), 'Wenn aus der Idee ein Produkt werden soll und jemand den Weg dorthin führen muss.'],
       [f('Verwaltungsratsmandat'), 'Wenn dein Startup einen Verwaltungsrat braucht, der mitdenkt und anpackt.'],
