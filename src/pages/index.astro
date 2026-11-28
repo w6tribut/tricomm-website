@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { themen, themenWeitere } from '../data/site.js';
+import Spiderweb from '../components/Spiderweb.astro';
 import { getCollection } from 'astro:content';
 import '@fontsource/fraunces/600.css';
 
@@ -111,14 +112,15 @@ const namen = { coaching: 'Coaching', consulting: 'Consulting', culture: 'Cultur
         <p class="eyebrow">Culture</p>
         <h2 style="font-size: clamp(38px, 4.6vw, 54px); font-weight: 800">Strategie.<br />Struktur.<br />Kultur.</h2>
         <p style="max-width: 520px">Organisationsberatung startet bei mir immer mit einer Kulturdiagnose. Denn die Kultur der Organisation muss in der Lage sein, eine Veränderung der Strategie oder Struktur mitzutragen.</p>
-        <p style="max-width: 520px">Mein Entwicklungsmodell Unternehmenskultur zeigt in vier Quadranten und zwölf Handlungsfeldern, wo dein Unternehmen steht und wo es ansetzen kann.</p>
+        <p style="max-width: 520px">Die Diagnose misst zwölf Handlungsfelder in vier Quadranten und zeigt sie in einem Spiderweb. Du siehst auf einen Blick, wo dein Unternehmen heute steht, wo es hinwill und wo die Lücke am grössten ist.</p>
         <div class="reihe" style="gap: 14px">
           <a class="btn" href="/kontakt?thema=Culture">Culture anfragen</a>
           <a class="btn ghost" href="/culture#kulturdiagnose">Kulturdiagnose und Modell</a>
         </div>
       </div>
-      <figure style="flex: 3 1 440px; min-width: 0; margin: 0; background: #fff; border-radius: 14px; padding: 24px; box-sizing: border-box">
-        <img src="/img/entwicklungsmodell.webp" alt="Entwicklungsmodell Unternehmenskultur als Kreis mit vier Quadranten: Wir wollen, Wir sollen, Wir dürfen, Wir können, mit zwölf Handlungsfeldern von Vision bis Umsetzungsstärke" width="1455" height="1238" loading="lazy" style="display: block; width: 100%; height: auto" />
+      <figure class="netz">
+        <Spiderweb />
+        <figcaption>Beispiel. Die Fläche zeigt das Ist, die gestrichelte Linie das Soll.</figcaption>
       </figure>
     </div>
   </section>

@@ -1,21 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
-
-const diagnose = [
-  ['Kontakt', 'Erstes Gespräch mit Kennenlernen. Kontext klären und Vertrauen aufbauen. Unverbindlich.'],
-  ['Vereinbarung', 'Klärung der Fragestellung und der Erwartungen. Zielsetzung der Kulturdiagnose, Planung und Strukturierung.'],
-  ['Erhebung von Ist und Soll', 'Quantitative und qualitative Umfrage. Sichtung von Dokumenten und Strukturen. Visualisierung und Verbalisierung der Resultate.'],
-  ['Massnahmenkatalog', 'Ausarbeitung von Handlungsoptionen anhand der zwölf Handlungsfelder.'],
-  ['Umsetzung', 'Definierte Handlungen ausführen, Interventionen, Übungen und Transfer.'],
-  ['Review', 'Zielerreichung kontrollieren. Erfolgsmessung, Aufwand und Hürden. Ableitung neuer Handlungsschritte.'],
-  ['Abschluss', 'Gegenseitiges Feedback, Bewertung und formale Beendigung des Kontrakts.'],
-];
-const modell = [
-  ['Wir wollen', 'Vision, Strategie, Struktur', '/journal/die-vision-in-der-krise'],
-  ['Wir sollen', 'Werte, Kommunikation, Zusammenarbeit', '/journal/kulturrevolution-in-12-schritten'],
-  ['Wir dürfen', 'Kompetenz, Befähigung, Engagement', '/journal/wir-duerfen-entfesseln'],
-  ['Wir können', 'Lernfähigkeit, Veränderungswille, Umsetzungsstärke', '/journal/kultur-als-erfolgsfaktor'],
-];
+import Spiderweb from '../components/Spiderweb.astro';
+import { quadranten, teile, reifegrade, ablauf } from '../data/kultur.js';
 ---
 <Base title="Culture" description="Unternehmenskultur messen und gestalten: Kulturdiagnose und das Entwicklungsmodell Unternehmenskultur von triCOMM. Ganzheitlich, interdisziplinär, nachhaltig." bild="/img/grat.webp">
   <section class="grund">
@@ -30,39 +16,93 @@ const modell = [
     </div>
   </section>
 
-  <section class="wrap abschnitt stapel-gross" id="kulturdiagnose">
-    <div class="stapel schmal">
+  <section class="wrap zwei abschnitt" id="kulturdiagnose">
+    <div class="text stapel">
       <p class="eyebrow">Kulturdiagnose</p>
-      <h2>Die Kultur muss eine Veränderung mittragen können</h2>
-      <p>Meine Organisationsberatung startet immer zuerst mit einer Kulturdiagnose. Denn die Kultur der Organisation muss in der Lage sein, eine Veränderung der Strategie oder Struktur mitzutragen.</p>
+      <h2>Strategie. Struktur. Kultur.</h2>
+      <p>Organisationsberatung startet bei mir immer mit einer Kulturdiagnose. Denn die Kultur der Organisation muss in der Lage sein, eine Veränderung der Strategie oder Struktur mitzutragen.</p>
+      <p>Die Diagnose misst zwölf Handlungsfelder in vier Quadranten und zeigt sie in einem Spiderweb. Du siehst auf einen Blick, wo dein Unternehmen heute steht, wo es hinwill und wo die Lücke am grössten ist.</p>
+      <div><a class="btn" href="/kontakt?thema=Culture">Kulturdiagnose anfragen</a></div>
     </div>
-    <ol class="schritte schmal">
-      {diagnose.map(([t, d]) => <li><div><strong>{t}.</strong> {d}</div></li>)}
-    </ol>
+    <figure class="netz">
+      <Spiderweb />
+      <figcaption>Beispiel. Die Fläche zeigt das Ist, die gestrichelte Linie das Soll.</figcaption>
+    </figure>
   </section>
 
-  <section class="blau">
+  <section class="blau" id="modell">
     <div class="wrap abschnitt stapel-gross" style="gap: 36px">
       <div class="stapel schmal" style="gap: 12px">
         <p class="eyebrow">Entwicklungsmodell Unternehmenskultur</p>
         <h2>Vier Quadranten, zwölf Handlungsfelder</h2>
         <p>Das Modell lehnt sich an das Organisationskultur-Modell von Denison an, weicht aber durch langjährige Beratungserfahrung in einigen Kernbereichen entscheidend davon ab. Jeden Quadranten habe ich im Journal beschrieben.</p>
       </div>
-      <div class="zwei" style="align-items: stretch">
-        <figure style="flex: 1 1 420px; min-width: 0; margin: 0; background: #fff; border-radius: 14px; padding: 24px; display: flex; align-items: center; justify-content: center">
-          <img src="/img/entwicklungsmodell.webp" alt="Entwicklungsmodell Unternehmenskultur als Kreis mit vier Quadranten: Wir wollen mit Vision, Strategie und Struktur. Wir sollen mit Werten, Kommunikation und Zusammenarbeit. Wir dürfen mit Kompetenz, Befähigung und Engagement. Wir können mit Lernfähigkeit, Veränderungswille und Umsetzungsstärke. Die oberen zwei Quadranten wirken von oben nach unten, die unteren zwei von unten nach oben." width="1455" height="1238" loading="lazy" />
-        </figure>
-        <div class="raster" style="flex: 1 1 420px; min-width: 0; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); align-content: center">
-          {modell.map(([t, d, h]) => (
-            <a class="kachel" href={h}>
-              <strong>{t}</strong>
-              <span>{d}</span>
-            </a>
-          ))}
-        </div>
+      <div class="raster quadranten">
+        {quadranten.map((q) => (
+          <article class="quadrant" style={`--q: ${q.farbe}`}>
+            <h3>{q.name}</h3>
+            <dl>
+              {q.felder.map(([n, d]) => (
+                <div>
+                  <dt>{n}</dt>
+                  <dd>{d}</dd>
+                </div>
+              ))}
+            </dl>
+            <a class="unten" href={q.journal}>Im Journal lesen</a>
+          </article>
+        ))}
       </div>
       <p class="leise" style="color: #b8cbd6">«Wir wollen» und «Wir sollen» werden von oben vorgegeben. «Wir dürfen» und «Wir können» entstehen von unten.</p>
     </div>
+  </section>
+
+  <section class="wrap abschnitt stapel-gross" id="instrument">
+    <div class="stapel schmal">
+      <p class="eyebrow">Drei Teile</p>
+      <h2>Vom ersten Eindruck bis zur Massnahme</h2>
+    </div>
+    <div class="reihe">
+      {teile.map((t) => (
+        <article class="card">
+          {t.hinweis && <p class="eyebrow">{t.hinweis}</p>}
+          <h3>{t.name}</h3>
+          <p><strong>{t.zweck}.</strong></p>
+          <p style="font-size: 17px">{t.text}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="grund" id="reifegrade">
+    <div class="wrap abschnitt stapel-gross">
+      <div class="stapel schmal">
+        <p class="eyebrow">Vier Reifegrade</p>
+        <h2>Wo ein Feld steht</h2>
+        <p>Jedes der zwölf Felder erhält einen Wert von 0 bis 100 und damit einen Reifegrad. Das nächste Ziel ist immer die nächste Stufe, nicht die oberste.</p>
+      </div>
+      <ol class="stufen">
+        {reifegrade.map(([n, w, d], i) => (
+          <li>
+            <span class="nr">{i + 1}</span>
+            <h3>{n}</h3>
+            <p class="bereich">{w}</p>
+            <p>{d}</p>
+          </li>
+        ))}
+      </ol>
+      <p class="leise schmal">Die Reifegrade sind eine erste Einordnung. Die Grenzen sind noch nicht an Vergleichsdaten geeicht.</p>
+    </div>
+  </section>
+
+  <section class="wrap abschnitt stapel-gross" id="ablauf">
+    <div class="stapel schmal">
+      <p class="eyebrow">Ablauf</p>
+      <h2>Die Kulturdiagnose in sieben Schritten</h2>
+    </div>
+    <ol class="schritte schmal">
+      {ablauf.map(([t, d]) => <li><div><strong>{t}.</strong> {d}</div></li>)}
+    </ol>
   </section>
 
   <section class="wrap abschnitt stapel-gross" id="werte">

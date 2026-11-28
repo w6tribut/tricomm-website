@@ -146,3 +146,29 @@ a:hover { color: #002c45; }
   .kopf { position: static; }
   .tabelle th { width: 120px; }
 }
+
+/* Kulturdiagnose und Entwicklungsmodell */
+.netz { flex: 999 1 520px; min-width: 0; margin: 0; background: #fff; border-radius: 14px; padding: 20px 20px 16px; box-shadow: 0 1px 2px rgba(11, 43, 61, 0.08), 0 8px 24px rgba(11, 43, 61, 0.06); }
+.spiderweb { display: block; width: 100%; height: auto; font-family: var(--text, system-ui), sans-serif; }
+.netz figcaption { font-size: 15px; color: #5d6a72; margin-top: 8px; text-align: center; }
+.raster.quadranten { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+.quadrant { background: #fff; color: var(--blau-dunkel); border-radius: 14px; padding: 26px; border-top: 8px solid var(--q); display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.quadrant h3 { color: var(--blau); font-size: 24px; }
+.quadrant dl { margin: 0; display: flex; flex-direction: column; gap: 12px; }
+.quadrant dt { font-family: var(--kopf); font-weight: 700; font-size: 18px; }
+.quadrant dd { margin: 0; font-size: 16px; line-height: 1.45; color: #35505e; }
+.blau .quadrant a.unten { margin-top: auto; font-weight: 700; font-size: 16px; color: var(--blau); }
+.stufen { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+.stufen li { background: #fff; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 8px; }
+.stufen .nr { font-family: var(--kopf); font-weight: 800; font-size: 44px; line-height: 1; color: var(--blau); }
+.stufen li:nth-child(1) .nr { opacity: 0.35; }
+.stufen li:nth-child(2) .nr { opacity: 0.55; }
+.stufen li:nth-child(3) .nr { opacity: 0.78; }
+.stufen .bereich { font-family: var(--kopf); font-weight: 600; font-size: 15px; letter-spacing: 0.06em; color: var(--petrol-text); }
+.stufen p { font-size: 16px; line-height: 1.45; }
+.spiderweb { overflow: visible; }
+@media (max-width: 600px) {
+  .netz { padding: 16px 26px 14px; }
+  .spiderweb .feld { font-size: 23px; }
+  .spiderweb .quad { font-size: 25px; }
+}
