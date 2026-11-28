@@ -1,0 +1,334 @@
+---
+import Base from '../layouts/Base.astro';
+import { kontakt } from '../data/site.js';
+---
+<Base title="Kultur-Selbsttest" description="Wo steht eure Unternehmenskultur? 48 Aussagen zu den zwölf Handlungsfeldern des Entwicklungsmodells Unternehmenskultur, ausgewertet als Spiderweb." bild="/img/grat.webp">
+  <section class="grund" id="kt-start">
+    <div class="wrap zwei abschnitt">
+      <div class="text stapel">
+        <p class="eyebrow"><span class="dot klein culture"></span>Kultur-Selbsttest</p>
+        <h1 style="font-size: clamp(36px, 4.4vw, 58px)">Wo steht eure Unternehmenskultur?</h1>
+        <p class="lead">48 Aussagen zu den zwölf Handlungsfeldern meines Entwicklungsmodells. Du siehst danach in einem Spiderweb, wo deine Organisation stark ist, wo es klemmt und welcher Schritt als nächster Sinn ergibt.</p>
+        <div class="reihe kt-fakten">
+          <div><span class="zahl">48</span>Aussagen</div>
+          <div><span class="zahl">10</span>Minuten</div>
+          <div><span class="zahl">12</span>Handlungsfelder</div>
+        </div>
+        <div class="reihe" style="gap: 14px">
+          <button class="btn" id="kt-los" type="button">Selbsttest starten</button>
+          <a class="btn ghost" href="/culture#kulturdiagnose">Zur Kulturdiagnose</a>
+        </div>
+        <p class="leise">Der Selbsttest zeigt deine Sicht. Er ersetzt keine Kulturdiagnose im Team.</p>
+      </div>
+      <figure class="kt-karte" style="flex: 1 1 480px; min-width: 0; margin: 0">
+        <span class="kt-marke">Beispiel</span>
+        <div id="kt-web-beispiel"></div>
+      </figure>
+    </div>
+  </section>
+
+  <section class="grund" id="kt-test" hidden>
+    <div class="wrap abschnitt" style="max-width: 860px">
+      <div class="kt-fortschritt" id="kt-fortschritt" aria-hidden="true"></div>
+      <div class="kt-karte stapel">
+        <div class="kt-kopfzeile">
+          <h2 id="kt-feld" tabindex="-1"></h2>
+          <span><span class="kt-pille" id="kt-quadrant"></span> <span class="leise" id="kt-zaehler"></span></span>
+        </div>
+        <p class="leise">Denk an dein Team oder deine Organisation, so wie sie heute ist. 1 trifft gar nicht zu, 6 trifft voll zu.</p>
+        <form id="kt-form"></form>
+        <div class="kt-nav">
+          <button class="btn ghost" id="kt-zurueck" type="button">Zurück</button>
+          <button class="btn" id="kt-weiter" type="button" disabled>Weiter</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="grund" id="kt-mail" hidden>
+    <div class="wrap abschnitt" style="max-width: 760px">
+      <div class="kt-karte stapel">
+        <h2 tabindex="-1" id="kt-mail-titel">Fast geschafft. Wohin darf ich dein Resultat schicken?</h2>
+        <p>Du erhältst einen Code per E-Mail. Sobald du ihn eingibst, siehst du dein Resultat und bekommst es zugeschickt.</p>
+        <div class="formular" id="kt-mail-1">
+          <label>E-Mail-Adresse
+            <input type="email" id="kt-email" autocomplete="email" />
+          </label>
+          <label class="kt-check"><input type="checkbox" id="kt-einwilligung" /><span>triCOMM darf mich zu meinem Resultat kontaktieren. Kein Newsletter. Mehr dazu im <a href="/datenschutz">Datenschutz</a>.</span></label>
+          <label class="falle" aria-hidden="true">Bitte leer lassen
+            <input type="text" id="kt-falle" tabindex="-1" autocomplete="off" />
+          </label>
+          <div><button class="btn" id="kt-code-senden" type="button">Code senden</button></div>
+        </div>
+        <div class="formular" id="kt-mail-2" hidden>
+          <label>Sechsstelliger Code aus der E-Mail
+            <input type="text" id="kt-code" inputmode="numeric" maxlength="6" autocomplete="one-time-code" />
+          </label>
+          <div class="reihe" style="gap: 14px">
+            <button class="btn" id="kt-pruefen" type="button">Bestätigen und Resultat ansehen</button>
+            <button class="btn ghost" id="kt-neu-senden" type="button">Andere Adresse</button>
+          </div>
+        </div>
+        <div id="kt-mail-meldung" role="status" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="kt-resultat" hidden>
+    <div class="wrap abschnitt stapel-gross">
+      <div class="kt-kopfzeile">
+        <h1 tabindex="-1" id="kt-res-titel" style="font-size: clamp(36px, 4.6vw, 56px)">Dein Resultat</h1>
+        <button class="btn ghost" id="kt-neustart" type="button">Neu starten</button>
+      </div>
+      <div id="kt-res-hinweis"></div>
+      <div class="kt-zwei">
+        <div class="kt-karte kt-rand">
+          <div id="kt-web"></div>
+          <p class="leise">Skala 0 bis 100. Die Ringe bei 40, 60 und 80 trennen die vier Reifegrade Zufällig, Erkannt, Gelebt und Verankert.</p>
+        </div>
+        <div class="stapel">
+          <div class="kt-karte kt-rand stapel">
+            <h3>Die vier Quadranten</h3>
+            <div class="kt-balken" id="kt-quadranten"></div>
+            <p id="kt-quadranten-text"></p>
+          </div>
+          <div class="kt-karte kt-rand stapel">
+            <h3>Woran es liegt</h3>
+            <div class="kt-balken" id="kt-blickwinkel"></div>
+            <p id="kt-blickwinkel-text"></p>
+          </div>
+        </div>
+      </div>
+      <div class="stapel">
+        <h2>Die drei Felder mit dem grössten Bedarf</h2>
+        <div class="stapel" id="kt-bedarf"></div>
+      </div>
+      <div class="stapel">
+        <h3>Alle zwölf Handlungsfelder</h3>
+        <div class="tabellen-box">
+          <table class="tabelle kt-tabelle">
+            <thead><tr><th>Feld</th><th>Quadrant</th><th>Wert</th><th>Reifegrad</th><th>Wo ihr heute steht</th></tr></thead>
+            <tbody id="kt-tabelle"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="stapel schmal">
+        <h3>Was dieses Resultat kann und was nicht</h3>
+        <p>Es zeigt deine persönliche Einschätzung. Ob dein Team dasselbe sieht, zeigt erst die begleitete Kulturdiagnose mit Fragebogen im Team und vertiefenden Interviews. Die Reifegrade sind eine erste Einordnung und nicht an Vergleichsdaten geeicht.</p>
+        <div class="reihe" style="gap: 14px">
+          <a class="btn" href="/kontakt?thema=Culture">Resultat besprechen</a>
+          <a class="btn ghost" href={`tel:${kontakt.telLink}`}>{kontakt.tel}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <noscript><div class="wrap abschnitt"><p>Der Selbsttest braucht JavaScript. Du erreichst mich auch direkt über die <a href="/kontakt">Kontaktseite</a>.</p></div></noscript>
+</Base>
+
+<style is:global>
+  .kt-karte { position: relative; background: #fff; border-radius: 14px; padding: 24px; box-shadow: 0 1px 2px rgba(11, 43, 61, 0.08), 0 8px 24px rgba(11, 43, 61, 0.06); }
+  .kt-karte.kt-rand { box-shadow: none; border: 1px solid var(--linie); }
+  .kt-marke { position: absolute; top: 14px; left: 16px; font-size: 14px; background: var(--grund); border-radius: 999px; padding: 2px 12px; color: var(--text-leise); }
+  .kt-web { width: 100%; height: auto; display: block; }
+  .kt-achse { font-family: var(--kopf); }
+  .kt-fakten { gap: 32px; font-size: 17px; color: var(--text-leise); }
+  .kt-fakten .zahl { display: block; font-size: 44px; color: var(--blau); }
+  .kt-fortschritt { display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px; margin-bottom: 18px; }
+  .kt-fortschritt i { height: 6px; border-radius: 3px; background: #c3d3dd; }
+  .kt-kopfzeile { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px 24px; }
+  .kt-pille { display: inline-block; border-radius: 999px; padding: 2px 14px; font-size: 15px; font-weight: 600; color: #fff; }
+  #kt-form fieldset { border: 0; padding: 14px 0; margin: 0; min-width: 0; }
+  #kt-form legend { padding: 0; margin-bottom: 12px; font-size: 19px; }
+  .kt-skala { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; max-width: 440px; }
+  .kt-skala input { position: absolute; opacity: 0; pointer-events: none; }
+  .kt-skala label { display: block; text-align: center; border: 1px solid #8fa3ae; border-radius: 8px; padding: 10px 0; cursor: pointer; font-family: var(--kopf); font-weight: 700; background: #fff; }
+  .kt-skala label:hover { border-color: var(--blau); }
+  .kt-skala input:checked + label { background: var(--blau); border-color: var(--blau); color: #fff; }
+  .kt-skala input:focus-visible + label { outline: 3px solid var(--petrol); outline-offset: 3px; }
+  .kt-enden { display: flex; justify-content: space-between; max-width: 440px; font-size: 14px; color: var(--text-leise); margin-top: 4px; }
+  .kt-nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 8px; }
+  .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+  .formular label.kt-check { flex-direction: row; gap: 12px; align-items: flex-start; font-weight: 400; }
+  .kt-check input { flex: none; width: 22px; height: 22px; margin: 3px 0 0; padding: 0; accent-color: var(--blau); }
+  .kt-zwei { display: grid; grid-template-columns: 1.35fr 1fr; gap: 24px; align-items: start; }
+  .kt-balken { display: flex; flex-direction: column; gap: 10px; }
+  .kt-zeile { display: grid; grid-template-columns: 118px 1fr 40px; gap: 10px; align-items: center; font-size: 17px; }
+  .kt-spur { height: 12px; background: var(--grund); border-radius: 6px; overflow: hidden; }
+  .kt-spur span { display: block; height: 100%; border-radius: 6px; }
+  .kt-zeile b { text-align: right; font-variant-numeric: tabular-nums; }
+  .kt-feld { border-left: 6px solid var(--linie); padding: 4px 0 4px 20px; display: flex; flex-direction: column; gap: 8px; }
+  .kt-stufe { display: inline-block; border: 1px solid #8fa3ae; border-radius: 999px; padding: 1px 12px; font-size: 15px; font-weight: 600; white-space: nowrap; }
+  .kt-stufe.eins { border-color: #a23b1c; color: #a23b1c; }
+  .kt-tabelle th { width: auto; font-size: 16px; }
+  .kt-tabelle td.zahl-zelle { font-variant-numeric: tabular-nums; font-weight: 700; }
+  .kt-punkt { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 8px; }
+  @media (max-width: 860px) { .kt-zwei { grid-template-columns: 1fr; } .kt-karte { padding: 20px; } }
+</style>
+
+<script>
+  import daten from '../data/kulturtest.json';
+  import { kulturtestApi } from '../data/kulturtest-config.js';
+  import { auswerten, spiderweb, tiefster, hoechster } from '../lib/kulturtest.js';
+
+  const $ = (id) => document.getElementById(id);
+  const sicher = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const messen = (name) => { if (window.va) window.va('event', { name }); };
+  const ansichten = ['kt-start', 'kt-test', 'kt-mail', 'kt-resultat'];
+  const zeige = (id, fokus) => {
+    ansichten.forEach((a) => { $(a).hidden = a !== id; });
+    window.scrollTo(0, 0);
+    if (fokus) $(fokus).focus({ preventScroll: true });
+  };
+
+  const BEISPIEL = [[5,3,3,4],[4,2,3,3],[3,2,2,2],[5,4,4,3],[4,3,3,2],[5,4,4,4],[6,4,5,4],[4,3,3,2],[5,4,3,4],[5,3,2,3],[4,4,3,3],[5,3,3,2]];
+  let antworten = daten.felder.map(() => [0, 0, 0, 0]);
+  let seite = 0;
+  let anfrageId = '';
+
+  $('kt-web-beispiel').innerHTML = spiderweb(daten, auswerten(BEISPIEL).felder.map((f) => f.wert));
+
+  function zeichneSeite() {
+    const f = daten.felder[seite];
+    const q = daten.quadranten[f.quadrant];
+    $('kt-feld').textContent = f.name;
+    $('kt-quadrant').textContent = q.name;
+    $('kt-quadrant').style.background = q.text;
+    $('kt-zaehler').textContent = `Feld ${seite + 1} von 12`;
+    $('kt-fortschritt').innerHTML = daten.felder
+      .map((x, i) => `<i style="${i <= seite ? `background:${daten.quadranten[x.quadrant].farbe};` : ''}${i === seite ? 'opacity:.55' : ''}"></i>`)
+      .join('');
+    $('kt-form').innerHTML = f.aussagen
+      .map((text, k) => {
+        let wahl = '';
+        for (let v = 1; v <= 6; v++) {
+          const id = `kt-a-${seite}-${k}-${v}`;
+          wahl += `<span><input type="radio" name="kt-a-${k}" id="${id}" value="${v}"${antworten[seite][k] === v ? ' checked' : ''}><label for="${id}">${v}</label></span>`;
+        }
+        return `<fieldset><legend>${sicher(text)}</legend><div class="kt-skala">${wahl}</div><div class="kt-enden"><span>trifft gar nicht zu</span><span>trifft voll zu</span></div></fieldset>`;
+      })
+      .join('');
+    $('kt-weiter').textContent = seite === 11 ? 'Zum Resultat' : 'Weiter';
+    $('kt-zurueck').textContent = seite === 0 ? 'Abbrechen' : 'Zurück';
+    pruefeWeiter();
+  }
+  const pruefeWeiter = () => { $('kt-weiter').disabled = antworten[seite].includes(0); };
+
+  const balken = (name, wert, farbe) =>
+    `<div class="kt-zeile"><span>${name}</span><span class="kt-spur"><span style="width:${wert}%;background:${farbe}"></span></span><b>${wert}</b></div>`;
+
+  function zeichneResultat(hinweis) {
+    const r = auswerten(antworten);
+    $('kt-res-hinweis').innerHTML = hinweis ? `<p class="meldung">${sicher(hinweis)}</p>` : '';
+    $('kt-web').innerHTML = spiderweb(daten, r.felder.map((f) => f.wert));
+    $('kt-quadranten').innerHTML = r.quadranten.map((v, q) => balken(daten.quadranten[q].name, v, daten.quadranten[q].farbe)).join('');
+    const tq = tiefster(r.quadranten), hq = hoechster(r.quadranten);
+    const namen = daten.felder.filter((f) => f.quadrant === tq).map((f) => f.name);
+    $('kt-quadranten-text').textContent =
+      r.quadranten[hq] - r.quadranten[tq] < 5
+        ? 'Die vier Quadranten liegen nahe beieinander. Der Unterschied zeigt sich in den einzelnen Feldern.'
+        : `Am stärksten ist «${daten.quadranten[hq].name}», am meisten Bedarf zeigt «${daten.quadranten[tq].name}» mit ${namen[0]}, ${namen[1]} und ${namen[2]}.`;
+    $('kt-blickwinkel').innerHTML = r.blickwinkel.map((v, k) => balken(daten.blickwinkel[k], v, '#00476e')).join('');
+    $('kt-blickwinkel-text').textContent = daten.blickwinkelText[tiefster(r.blickwinkel)];
+    const stufe = (s) => `<span class="kt-stufe${s === 0 ? ' eins' : ''}">Stufe ${s + 1} ${daten.stufen[s]}</span>`;
+    $('kt-bedarf').innerHTML = r.bedarf
+      .map((b) => {
+        const f = daten.felder[b.i];
+        const weiter = b.stufe < 3 ? `Nächste Stufe: ${daten.stufen[b.stufe + 1]}. ` : '';
+        return `<div class="kt-feld" style="border-left-color:${daten.quadranten[f.quadrant].farbe}"><div class="reihe" style="gap:12px;align-items:baseline"><h3>${f.name}</h3>${stufe(b.stufe)}<span class="leise">Wert ${b.wert}</span></div><p>${sicher(f.stufen[b.stufe])}</p><p class="leise">${weiter}Es liegt vor allem an: ${daten.blickwinkel[b.tief]}.</p><p><strong>Erster Schritt:</strong> ${sicher(f.schritte[b.tief])}</p></div>`;
+      })
+      .join('');
+    $('kt-tabelle').innerHTML = r.felder
+      .map((x) => {
+        const f = daten.felder[x.i], q = daten.quadranten[f.quadrant];
+        return `<tr><td><span class="kt-punkt" style="background:${q.farbe}"></span>${f.name}</td><td>${q.name}</td><td class="zahl-zelle">${x.wert}</td><td>${stufe(x.stufe)}</td><td>${sicher(f.stufen[x.stufe])}</td></tr>`;
+      })
+      .join('');
+    zeige('kt-resultat', 'kt-res-titel');
+    messen('Kultur-Selbsttest abgeschlossen');
+  }
+
+  const meldung = (text, fehler) => {
+    $('kt-mail-meldung').className = text ? 'meldung' + (fehler ? ' fehler' : '') : '';
+    $('kt-mail-meldung').textContent = text || '';
+  };
+  async function ruf(daten) {
+    const r = await fetch(kulturtestApi, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(daten) });
+    const j = await r.json().catch(() => ({}));
+    return j;
+  }
+
+  $('kt-los').addEventListener('click', () => {
+    antworten = daten.felder.map(() => [0, 0, 0, 0]);
+    seite = 0;
+    zeichneSeite();
+    zeige('kt-test', 'kt-feld');
+    messen('Kultur-Selbsttest gestartet');
+  });
+  $('kt-form').addEventListener('change', (e) => {
+    const t = e.target;
+    if (!t || t.type !== 'radio') return;
+    antworten[seite][Number(t.name.slice(5))] = Number(t.value);
+    pruefeWeiter();
+  });
+  $('kt-weiter').addEventListener('click', () => {
+    if (seite < 11) { seite++; zeichneSeite(); zeige('kt-test', 'kt-feld'); return; }
+    if (!kulturtestApi) { zeichneResultat(''); return; }
+    $('kt-mail-1').hidden = false;
+    $('kt-mail-2').hidden = true;
+    meldung('');
+    zeige('kt-mail', 'kt-mail-titel');
+  });
+  $('kt-zurueck').addEventListener('click', () => {
+    if (seite === 0) { zeige('kt-start'); return; }
+    seite--;
+    zeichneSeite();
+    zeige('kt-test', 'kt-feld');
+  });
+  $('kt-code-senden').addEventListener('click', async () => {
+    const email = $('kt-email').value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { meldung('Bitte gib eine gültige E-Mail-Adresse ein.', true); return; }
+    if (!$('kt-einwilligung').checked) { meldung('Bitte bestätige, dass ich dich zu deinem Resultat kontaktieren darf.', true); return; }
+    const knopf = $('kt-code-senden');
+    knopf.disabled = true;
+    meldung('Code wird gesendet.');
+    try {
+      const j = await ruf({ aktion: 'start', email, einwilligung: true, antworten, falle: $('kt-falle').value });
+      if (j.ok) {
+        anfrageId = j.id;
+        $('kt-mail-1').hidden = true;
+        $('kt-mail-2').hidden = false;
+        $('kt-code').value = '';
+        meldung(`Der Code ist unterwegs an ${email}. Er gilt 15 Minuten. Schau auch im Spam-Ordner nach.`);
+        $('kt-code').focus();
+      } else if (j.ohneMail) {
+        zeichneResultat('Der E-Mail-Versand ist im Moment nicht verfügbar. Dein Resultat siehst du deshalb direkt hier.');
+      } else {
+        meldung(j.fehler || 'Das hat nicht geklappt. Versuch es bitte nochmals.', true);
+      }
+    } catch (err) {
+      zeichneResultat('Der E-Mail-Versand ist im Moment nicht erreichbar. Dein Resultat siehst du deshalb direkt hier.');
+    }
+    knopf.disabled = false;
+  });
+  $('kt-neu-senden').addEventListener('click', () => {
+    $('kt-mail-1').hidden = false;
+    $('kt-mail-2').hidden = true;
+    meldung('');
+  });
+  $('kt-pruefen').addEventListener('click', async () => {
+    const code = $('kt-code').value.replace(/\D/g, '');
+    if (code.length !== 6) { meldung('Der Code hat sechs Ziffern.', true); return; }
+    const knopf = $('kt-pruefen');
+    knopf.disabled = true;
+    try {
+      const j = await ruf({ aktion: 'pruefen', id: anfrageId, code });
+      if (j.ok) zeichneResultat('Danke. Dein Resultat ist auch per E-Mail zu dir unterwegs.');
+      else meldung(j.fehler || 'Der Code stimmt nicht. Prüf die sechs Ziffern und versuch es nochmals.', true);
+    } catch (err) {
+      meldung('Die Prüfung hat nicht geklappt. Versuch es bitte nochmals.', true);
+    }
+    knopf.disabled = false;
+  });
+  $('kt-neustart').addEventListener('click', () => { zeige('kt-start'); });
+</script>

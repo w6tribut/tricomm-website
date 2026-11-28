@@ -1,0 +1,324 @@
+{
+ "quadranten": [
+  {
+   "name": "Wir wollen",
+   "start": 270,
+   "farbe": "#00476e",
+   "text": "#00476e"
+  },
+  {
+   "name": "Wir sollen",
+   "start": 0,
+   "farbe": "#6cb42d",
+   "text": "#3f7a12"
+  },
+  {
+   "name": "Wir dürfen",
+   "start": 90,
+   "farbe": "#00998e",
+   "text": "#00766e"
+  },
+  {
+   "name": "Wir können",
+   "start": 180,
+   "farbe": "#2f7fb5",
+   "text": "#1f6696"
+  }
+ ],
+ "blickwinkel": [
+  "Haltung",
+  "Klarheit",
+  "Fähigkeit",
+  "Spielraum"
+ ],
+ "blickwinkelText": [
+  "Am tiefsten liegt die Haltung. Das Team sieht den Sinn noch nicht oder glaubt nicht daran. Hier helfen Beteiligung und gemeinsames Erleben mehr als Erklärungen.",
+  "Am tiefsten liegt die Klarheit. Es ist nicht eindeutig, was gilt und was erwartet wird. Hier muss die Führung klären, entscheiden und festhalten.",
+  "Am tiefsten liegt die Fähigkeit. Der Wille ist da, aber Wissen, Zeit oder Mittel fehlen. Hier helfen Qualifizierung, Entlastung und bessere Werkzeuge.",
+  "Am tiefsten liegt der Spielraum. Es fehlen Erlaubnis und Sicherheit, um zu handeln. Hier muss sich zuerst etwas an Regeln und Führungsverhalten ändern."
+ ],
+ "stufen": [
+  "Zufällig",
+  "Erkannt",
+  "Gelebt",
+  "Verankert"
+ ],
+ "felder": [
+  {
+   "name": "Vision",
+   "quadrant": 0,
+   "winkel": 345,
+   "aussagen": [
+    "Unsere Vision ist uns wichtig, wir wollen sie erreichen.",
+    "Wir wissen, welches Zukunftsbild von uns erwartet wird und was unser Beitrag dazu ist.",
+    "Wir können unsere Vision in eigenen Worten erklären und im Alltag danach entscheiden.",
+    "Wir dürfen die Vision hinterfragen und mitgestalten."
+   ],
+   "stufen": [
+    "Es gibt kein gemeinsames Zukunftsbild, jede Person hat ihr eigenes.",
+    "Eine Vision ist formuliert, sie ist aber vor allem der Führung bekannt.",
+    "Die meisten kennen die Vision und können sagen, was sie für ihren Bereich bedeutet.",
+    "Die Vision leitet Entscheide im Alltag, das Team entwickelt sie mit."
+   ],
+   "schritte": [
+    "Zukunftswerkstatt mit dem ganzen Team, draussen: eigenes Bild der Zukunft erarbeiten.",
+    "Die Führung formuliert die Vision in einem Satz und drei Bildern und vertritt sie persönlich in jedem Bereich.",
+    "Jedes Team übersetzt die Vision: Was heisst das für uns in zwölf Monaten?",
+    "Rückmelderunde zur Vision mit Zusage, was aufgenommen wird und was nicht."
+   ]
+  },
+  {
+   "name": "Strategie",
+   "quadrant": 0,
+   "winkel": 315,
+   "aussagen": [
+    "Wir stehen hinter den strategischen Zielen und wollen sie umsetzen.",
+    "Wir wissen, welche Prioritäten gelten und was wir bewusst nicht tun.",
+    "Wir können unsere tägliche Arbeit mit den strategischen Zielen verbinden.",
+    "Wir dürfen strategische Entscheide kritisch hinterfragen und eigene Vorschläge einbringen."
+   ],
+   "stufen": [
+    "Es wird auf Zuruf gearbeitet, Prioritäten wechseln.",
+    "Ziele sind definiert, im Alltag setzt sich das Dringende durch.",
+    "Prioritäten sind klar, Jahresziele sind daraus abgeleitet.",
+    "Teams richten sich selbst an der Strategie aus und sagen begründet Nein."
+   ],
+   "schritte": [
+    "Strategiedialog: Die Führung stellt sich Fragen und Einwänden des Teams.",
+    "Strategie auf einer Seite: drei Prioritäten und eine Liste «Das tun wir nicht».",
+    "Jahresziele pro Team ableiten und mit Zeit und Mitteln abgleichen.",
+    "Halbjährlicher Strategiereview mit Mitarbeitenden und eine Regel zum Zurückstellen von Aufgaben."
+   ]
+  },
+  {
+   "name": "Struktur",
+   "quadrant": 0,
+   "winkel": 285,
+   "aussagen": [
+    "Wir wollen Strukturen und Abläufe, die zu unserer Aufgabe passen, und setzen uns dafür ein.",
+    "Rollen, Zuständigkeiten und Entscheidungswege sind bei uns klar geregelt.",
+    "Unsere Strukturen und Abläufe ermöglichen es uns, schnell und gut zu arbeiten.",
+    "Wir dürfen Abläufe anpassen, wenn sie uns behindern."
+   ],
+   "stufen": [
+    "Zuständigkeiten sind gewachsen und unklar, vieles läuft über Einzelne.",
+    "Rollen sind beschrieben, Abläufe und Entscheidungswege bremsen.",
+    "Rollen und Entscheidungswege sind klar und passen zur Aufgabe.",
+    "Teams passen ihre Abläufe selbst an, die Struktur folgt der Strategie."
+   ],
+   "schritte": [
+    "Die Betroffenen gestalten ihren Soll-Ablauf im Workshop selbst.",
+    "Verantwortungsmatrix: Wer entscheidet, wer wirkt mit, wer wird informiert.",
+    "Die zwei wichtigsten Abläufe optimieren und die Sitzungslandschaft bereinigen.",
+    "Teams dürfen Abläufe im eigenen Bereich anpassen, Vereinfachungsvorschläge erhalten innert 30 Tagen Antwort."
+   ]
+  },
+  {
+   "name": "Werte",
+   "quadrant": 1,
+   "winkel": 15,
+   "aussagen": [
+    "Unsere Werte sind uns wichtig, wir wollen danach handeln.",
+    "Wir wissen, welches Verhalten bei uns erwartet wird und welches nicht geduldet wird.",
+    "Wir können unsere Werte auch unter Druck und in Konflikten leben.",
+    "Wir dürfen ansprechen, wenn jemand gegen unsere Werte handelt, auch gegenüber Vorgesetzten."
+   ],
+   "stufen": [
+    "Werte sind nicht benannt oder stehen nur auf Papier.",
+    "Werte sind formuliert, Wort und Tat klaffen auseinander.",
+    "Werte sind in Verhalten übersetzt, die Führung lebt sie vor.",
+    "Verstösse werden auf allen Stufen angesprochen, Werte zählen bei Personalentscheiden."
+   ],
+   "schritte": [
+    "Werteworkshop mit Geschichten aus dem Alltag: Wann waren wir stolz, wann nicht?",
+    "Jeden Wert in drei bis fünf beobachtbare Verhaltensweisen übersetzen.",
+    "Fallbesprechungen zu Wertekonflikten und Coaching der Führungskräfte als Vorbilder.",
+    "Meldeweg mit Schutz für Hinweise, die Führung holt Rückmeldung zum eigenen Verhalten ein."
+   ]
+  },
+  {
+   "name": "Kommunikation",
+   "quadrant": 1,
+   "winkel": 45,
+   "aussagen": [
+    "Wir wollen offen und ehrlich miteinander reden, auch über Unangenehmes.",
+    "Wir wissen, wer wen worüber und wann informieren muss.",
+    "Wir können Feedback so geben und annehmen, dass es weiterhilft.",
+    "Wir dürfen Kritik und schlechte Nachrichten äussern, ohne Nachteile zu befürchten."
+   ],
+   "stufen": [
+    "Information ist Zufall, Kritik wird hinter vorgehaltener Hand geäussert.",
+    "Gefässe bestehen, Information fliesst von oben nach unten.",
+    "Information fliesst in beide Richtungen, Feedback ist üblich.",
+    "Auch Unangenehmes wird früh und offen gesagt, Widerspruch ist erwünscht."
+   ],
+   "schritte": [
+    "Teamentwicklung zu Vertrauen und offener Rückmeldung.",
+    "Kommunikationsmatrix: Gefässe, Themen, Rhythmus, Verantwortliche.",
+    "Training in Feedback und Gesprächsführung.",
+    "Die Führung fragt in jeder Sitzung nach Gegenstimmen, schlechte Nachrichten kommen zuerst."
+   ]
+  },
+  {
+   "name": "Zusammenarbeit",
+   "quadrant": 1,
+   "winkel": 75,
+   "aussagen": [
+    "Wir wollen gemeinsam Erfolg haben und nicht jeder für sich.",
+    "Wir haben gemeinsame Ziele, an denen wir als Team gemessen werden.",
+    "Wir können Konflikte untereinander klären, bevor sie die Arbeit belasten.",
+    "Wir dürfen über Team- und Abteilungsgrenzen hinweg direkt zusammenarbeiten."
+   ],
+   "stufen": [
+    "Jeder Bereich schaut für sich, Konflikte schwelen.",
+    "Zusammenarbeit ist gewollt, an den Schnittstellen harzt es.",
+    "Gemeinsame Ziele und Regeln bestehen, Konflikte werden geklärt.",
+    "Teams arbeiten über Grenzen hinweg von sich aus zusammen."
+   ],
+   "schritte": [
+    "Teamentwicklung draussen mit einer Aufgabe, die nur gemeinsam lösbar ist.",
+    "Teamcharta, gemeinsame Ziele und Vereinbarungen an den Schnittstellen.",
+    "Konfliktmoderation und ein Stärkenprofil des Teams erarbeiten.",
+    "Bereichsübergreifende Teams mit eigenem Mandat, Teamleistung zählt in der Beurteilung."
+   ]
+  },
+  {
+   "name": "Kompetenz",
+   "quadrant": 2,
+   "winkel": 105,
+   "aussagen": [
+    "Wir wollen in unserem Fach gut sein und haben einen hohen Anspruch an unsere Arbeit.",
+    "Wir wissen, welche Fähigkeiten wir heute und in den nächsten Jahren brauchen.",
+    "Wir haben das Wissen und die Erfahrung, die unsere Aufgaben verlangen.",
+    "Wir dürfen unser Fachwissen einbringen, und es wird bei Entscheiden berücksichtigt."
+   ],
+   "stufen": [
+    "Wissen liegt bei Einzelnen, der Bedarf ist nicht bekannt.",
+    "Kompetenzlücken sind erkannt, Weiterbildung erfolgt punktuell.",
+    "Kompetenzprofile bestehen, Entwicklung ist geplant.",
+    "Wissen wird laufend geteilt, das Team erkennt künftigen Bedarf selbst."
+   ],
+   "schritte": [
+    "Entwicklungsgespräche zu persönlichen Lernzielen und Einzelcoaching.",
+    "Kompetenzprofil pro Rolle mit Abgleich von Soll und Ist.",
+    "Schulungskonzept und Schulungen, Tandems für den Wissenstransfer.",
+    "Feste Weiterbildungszeit und Budget, Aufgaben zum Wachsen übertragen."
+   ]
+  },
+  {
+   "name": "Befähigung",
+   "quadrant": 2,
+   "winkel": 135,
+   "aussagen": [
+    "Wir wollen selbstständig handeln und entscheiden.",
+    "Wir wissen, wo unser Entscheidungsspielraum beginnt und wo er endet.",
+    "Wir haben die Mittel, Informationen und Werkzeuge, die wir für unsere Aufgaben brauchen.",
+    "Unsere Vorgesetzten vertrauen uns und übertragen uns Verantwortung."
+   ],
+   "stufen": [
+    "Entscheide fallen oben, Mitarbeitende führen aus.",
+    "Delegation ist beabsichtigt, wird aber oft zurückgenommen.",
+    "Spielräume und Mittel sind klar, die Führung hält sich daran.",
+    "Teams entscheiden im eigenen Bereich selbst und tragen das Ergebnis."
+   ],
+   "schritte": [
+    "Coaching zu Selbstverantwortung, Verantwortung schrittweise übergeben.",
+    "Kompetenzordnung: Wer darf was bis zu welchem Betrag entscheiden.",
+    "Führungskräfte lernen zu coachen, Zugang zu Zahlen und Werkzeugen öffnen.",
+    "Delegationsvereinbarung: Delegierte Entscheide werden nicht umgestossen."
+   ]
+  },
+  {
+   "name": "Engagement",
+   "quadrant": 2,
+   "winkel": 165,
+   "aussagen": [
+    "Wir setzen uns aus eigenem Antrieb für unsere Organisation ein.",
+    "Wir wissen, welcher Einsatz von uns erwartet wird und wofür wir Verantwortung tragen.",
+    "Wir haben genug Zeit und Energie, um uns für unsere Aufgaben wirklich einzusetzen.",
+    "Wir dürfen Verantwortung übernehmen, und unser Einsatz wird gesehen."
+   ],
+   "stufen": [
+    "Dienst nach Vorschrift, hohe Erschöpfung oder innere Kündigung.",
+    "Einzelne ziehen, viele warten ab.",
+    "Die meisten setzen sich ein und fühlen sich gesehen.",
+    "Mitarbeitende handeln wie Mitunternehmer und bringen von sich aus Ideen."
+   ],
+   "schritte": [
+    "Wirkung der Arbeit sichtbar machen, Einzelgespräche zu dem, was antreibt.",
+    "Erwartungsklärung zwischen Führung und Team, Beitrag pro Rolle benennen.",
+    "Arbeitslast prüfen und Vorhaben streichen.",
+    "Anerkennung im Alltag verankern und Raum für eigene Initiativen geben."
+   ]
+  },
+  {
+   "name": "Lernfähigkeit",
+   "quadrant": 3,
+   "winkel": 195,
+   "aussagen": [
+    "Wir wollen dazulernen und sind neugierig auf Neues.",
+    "Von uns wird erwartet, dass wir aus Erfolgen und Fehlern lernen und das Gelernte teilen.",
+    "Wir haben Zeit und Formate, um unsere Arbeit auszuwerten und daraus zu lernen.",
+    "Wir dürfen Fehler machen und offen darüber sprechen."
+   ],
+   "stufen": [
+    "Fehler werden versteckt oder wiederholt.",
+    "Es wird ausgewertet, wenn etwas schiefgeht, Folgen bleiben aus.",
+    "Auswertungen sind Routine, Fehler werden besprochen.",
+    "Lernen ist Teil der Arbeit, Erkenntnisse verbreiten sich über Teams hinweg."
+   ],
+   "schritte": [
+    "Impulse von aussen holen: Besuche bei anderen Organisationen, Gäste.",
+    "Die Auswertung nach jedem Projekt wird Pflicht, mit festem Raster.",
+    "Lernformate einführen: kollegiale Fallberatung, Rückblick von 30 Minuten.",
+    "Die Führung berichtet eigene Fehler, Meldungen bleiben ohne Sanktion."
+   ]
+  },
+  {
+   "name": "Veränderungswille",
+   "quadrant": 3,
+   "winkel": 225,
+   "aussagen": [
+    "Wir wollen uns weiterentwickeln und geben uns nicht mit dem Bestehenden zufrieden.",
+    "Wir wissen, warum Veränderung nötig ist und was sich bei uns ändern muss.",
+    "Wir können mit Unsicherheit umgehen und bleiben in Veränderungen handlungsfähig.",
+    "Wir dürfen Bestehendes in Frage stellen und Neues ausprobieren."
+   ],
+   "stufen": [
+    "Veränderung wird abgewehrt oder ausgesessen.",
+    "Die Notwendigkeit ist erkannt, die Bereitschaft fehlt oder ist erschöpft.",
+    "Veränderungen werden mitgetragen, wenn sie erklärt sind.",
+    "Das Team stösst Veränderungen selbst an."
+   ],
+   "schritte": [
+    "Dringlichkeit erlebbar machen mit Kundensicht und Zahlen, Betroffene beteiligen.",
+    "Veränderungsgeschichte erzählen: warum, wohin, was bleibt, was ändert sich.",
+    "Führungskräfte im Umgang mit Unsicherheit coachen, Veränderung in Etappen schneiden.",
+    "Pilotprojekte als geschützter Raum und ein festes Gefäss für Bedenken."
+   ]
+  },
+  {
+   "name": "Umsetzungsstärke",
+   "quadrant": 3,
+   "winkel": 255,
+   "aussagen": [
+    "Wir wollen Dinge zu Ende bringen und stehen zu dem, was wir zusagen.",
+    "Bei Vorhaben ist klar, wer was bis wann liefert.",
+    "Wir bringen beschlossene Vorhaben zuverlässig und termingerecht zum Abschluss.",
+    "Wir dürfen in unserem Bereich entscheiden, ohne für jeden Schritt eine Freigabe zu holen."
+   ],
+   "stufen": [
+    "Vieles wird gestartet, wenig abgeschlossen.",
+    "Vorhaben sind geplant, Termine und Verantwortung rutschen.",
+    "Vorhaben werden verfolgt und meist termingerecht abgeschlossen.",
+    "Das Team begrenzt Vorhaben selbst, stoppt Unnützes und liefert verlässlich."
+   ],
+   "schritte": [
+    "Verbindlichkeit im Team vereinbaren und Abschlüsse sichtbar machen.",
+    "Vorhabenliste mit Verantwortlichen und Terminen, dazu eine Beschlusskontrolle.",
+    "Grundlagen im Projektmanagement, Zahl der parallelen Vorhaben begrenzen.",
+    "Entscheidkompetenz im Projekt und das Recht, Vorhaben zu stoppen."
+   ]
+  }
+ ]
+}

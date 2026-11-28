@@ -53,7 +53,7 @@ export const teile = [
     name: 'Selbsttest',
     zweck: 'Erkennen, ob eine Diagnose nötig ist',
     text: '48 Aussagen, rund 10 Minuten, eine Person. Du siehst deine Sicht auf die zwölf Handlungsfelder im Spiderweb und die drei Felder mit dem grössten Bedarf.',
-    hinweis: 'In Vorbereitung',
+    link: ['/kultur-selbsttest', 'Selbsttest starten'],
   },
   {
     name: 'Begleitete Kulturdiagnose',

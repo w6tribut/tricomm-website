@@ -36,3 +36,13 @@ Ohne Schlüssel öffnet das Formular das Mailprogramm der Besucherin oder des Be
 ## Analytics
 
 Vercel Web Analytics und Speed Insights sind eingebunden. Beide müssen im Vercel-Projekt eingeschaltet sein.
+
+## Kultur-Selbsttest
+
+Seite `/kultur-selbsttest`: 48 Aussagen zu den zwölf Handlungsfeldern, ausgewertet als Spiderweb.
+
+- `src/data/kulturtest.json` Aussagen, Reifegrade und erste Schritte. Nach Änderungen `npm run kulturtest:sync` ausführen und die Supabase-Funktion neu ausliefern.
+- `src/lib/kulturtest.js` Auswertung und Spiderweb.
+- `src/data/kulturtest-config.js` Adresse der Supabase-Funktion. Solange sie leer ist, läuft der Test ganz im Browser: Resultat ohne E-Mail-Schritt, nichts wird gespeichert.
+- `supabase/migrations/0001_kulturtest.sql` Tabelle für die Anfragen.
+- `supabase/functions/kulturtest` Edge Function: Code per E-Mail, Bestätigung, Versand des Resultats mit Kopie an triCOMM. Braucht das Geheimnis `RESEND_API_KEY` im Supabase-Projekt.

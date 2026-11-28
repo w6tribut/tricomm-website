@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "kulturtest:sync": "cp src/data/kulturtest.json supabase/functions/kulturtest/daten.json"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.6",

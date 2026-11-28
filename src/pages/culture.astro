@@ -22,7 +22,10 @@ import { quadranten, teile, reifegrade, ablauf } from '../data/kultur.js';
       <h2>Strategie. Struktur. Kultur.</h2>
       <p>Organisationsberatung startet bei mir immer mit einer Kulturdiagnose. Denn die Kultur der Organisation muss in der Lage sein, eine Veränderung der Strategie oder Struktur mitzutragen.</p>
       <p>Die Diagnose misst zwölf Handlungsfelder in vier Quadranten und zeigt sie in einem Spiderweb. Du siehst auf einen Blick, wo dein Unternehmen heute steht, wo es hinwill und wo die Lücke am grössten ist.</p>
-      <div><a class="btn" href="/kontakt?thema=Culture">Kulturdiagnose anfragen</a></div>
+      <div class="reihe" style="gap: 14px">
+        <a class="btn" href="/kontakt?thema=Culture">Kulturdiagnose anfragen</a>
+        <a class="btn ghost" href="/kultur-selbsttest">Selbsttest machen</a>
+      </div>
     </div>
     <figure class="netz">
       <Spiderweb />
@@ -69,6 +72,7 @@ import { quadranten, teile, reifegrade, ablauf } from '../data/kultur.js';
           <h3>{t.name}</h3>
           <p><strong>{t.zweck}.</strong></p>
           <p style="font-size: 17px">{t.text}</p>
+          {t.link && <a class="unten" href={t.link[0]}>{t.link[1]}</a>}
         </article>
       ))}
     </div>
