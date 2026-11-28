@@ -1,6 +1,8 @@
 // Kultur-Selbsttest von tricomm.ch: Code per E-Mail, Bestätigung, Versand des Resultats.
 //
 // Aktionen (POST, JSON):
+//   { aktion: 'status' }                                 sagt, ob der Mailversand eingerichtet ist
+//   { aktion: 'anonym', antworten }                      speichert Antworten ohne Adresse (solange kein Mailversand läuft)
 //   { aktion: 'start', email, einwilligung, antworten }  speichert die Anfrage und schickt einen sechsstelligen Code
 //   { aktion: 'pruefen', id, code }                      prüft den Code und schickt das Resultat an die Person und an triCOMM
 //
@@ -10,7 +12,7 @@
 //   KULTURTEST_KOPIE   Empfänger der Kopie, Standard ptributsch@tricomm.ch
 // SUPABASE_URL und SUPABASE_SERVICE_ROLE_KEY stellt Supabase selbst bereit.
 //
-// daten.json ist eine Kopie von src/data/kulturtest.json (npm run kulturtest:sync).
+// daten.json ist ein Auszug aus src/data/kulturtest.json (npm run kulturtest:sync).
 
 import 'jsr:@supabase/functions-js/edge-runtime.d.ts';
 import { createClient } from 'jsr:@supabase/supabase-js@2';
@@ -21,6 +23,7 @@ const GUELTIG_MINUTEN = 15;
 const MAX_VERSUCHE = 5;
 const MAX_PRO_ADRESSE_STUNDE = 3;
 const MAX_PRO_TAG = 200;
+const MAX_ANONYM_PRO_TAG = 500;
 
 const db = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!);
 
@@ -82,7 +85,7 @@ function resultatText(a: number[][]) {
   const r = auswerten(a);
   const z: string[] = [];
   z.push('Die vier Quadranten (0 bis 100)');
-  daten.quadranten.forEach((q, i) => z.push(`  ${q.name}: ${r.quadranten[i]}`));
+  daten.quadranten.forEach((q, i) => z.push(`  ${q}: ${r.quadranten[i]}`));
   z.push('', 'Die zwölf Handlungsfelder');
   r.felder.forEach((f) => z.push(`  ${daten.felder[f.i].name}: ${f.wert}, Stufe ${f.stufe + 1} ${daten.stufen[f.stufe]}`));
   z.push('', 'Die drei Felder mit dem grössten Bedarf');
@@ -114,6 +117,16 @@ Deno.serve(async (req: Request) => {
   try { b = await req.json(); } catch { /* leer */ }
 
   try {
+    if (b.aktion === 'status') return antwort(200, { ok: true, mail: Boolean(Deno.env.get('RESEND_API_KEY')) });
+
+    if (b.aktion === 'anonym') {
+      if (!antwortenGueltig(b.antworten)) return antwort(400, { ok: false, fehler: 'Die Antworten sind unvollständig.' });
+      const seit = new Date(Date.now() - 24 * 3600 * 1000).toISOString();
+      const heute = await db.from('kulturtest_anfragen').select('id', { count: 'exact', head: true }).is('email', null).gte('erstellt_am', seit);
+      if ((heute.count || 0) < MAX_ANONYM_PRO_TAG) await db.from('kulturtest_anfragen').insert({ antworten: b.antworten, werte: auswerten(b.antworten) });
+      return antwort(200, { ok: true });
+    }
+
     if (b.aktion === 'start') {
       // Honigtopf: Bots füllen dieses Feld aus, Menschen sehen es nicht.
       if (typeof b.falle === 'string' && b.falle.trim()) return antwort(200, { ok: true, id: crypto.randomUUID() });
@@ -171,8 +184,10 @@ Deno.serve(async (req: Request) => {
       if (!/^[0-9a-f-]{36}$/.test(id) || code.length !== 6) return antwort(400, { ok: false, fehler: 'Der Code hat sechs Ziffern.' });
 
       const { data: zeile } = await db.from('kulturtest_anfragen').select('*').eq('id', id).maybeSingle();
-      if (!zeile || !zeile.code_hash) return antwort(400, { ok: false, fehler: 'Der Code stimmt nicht. Fordere bitte einen neuen an.' });
-      if (zeile.bestaetigt_am) return antwort(200, { ok: true });
+      if (!zeile || !zeile.code_hash) {
+        if (zeile && zeile.bestaetigt_am) return antwort(200, { ok: true });
+        return antwort(400, { ok: false, fehler: 'Der Code stimmt nicht. Fordere bitte einen neuen an.' });
+      }
       if (zeile.versuche >= MAX_VERSUCHE) return antwort(429, { ok: false, fehler: 'Zu viele Fehlversuche. Fordere bitte einen neuen Code an.' });
       if (new Date(zeile.code_laeuft_ab).getTime() < Date.now()) return antwort(400, { ok: false, fehler: 'Der Code ist abgelaufen. Fordere bitte einen neuen an.' });
 
@@ -183,15 +198,16 @@ Deno.serve(async (req: Request) => {
 
       await db.from('kulturtest_anfragen').update({ bestaetigt_am: new Date().toISOString(), code_hash: null }).eq('id', id);
 
+      const kopie = Deno.env.get('KULTURTEST_KOPIE') || 'ptributsch@tricomm.ch';
       const { text } = resultatText(zeile.antworten);
       await mail(
         zeile.email,
         'Dein Resultat im Kultur-Selbsttest',
         `Danke, dass du den Kultur-Selbsttest ausgefüllt hast. Hier ist dein Resultat.\n\n${text}\n\nDas Resultat zeigt deine persönliche Einschätzung. Ob dein Team dasselbe sieht, zeigt erst die begleitete Kulturdiagnose.\n\nWenn du darüber reden willst, antworte einfach auf diese Nachricht.\n\nPatrick Tributsch\ntriCOMM GmbH\nhttps://www.tricomm.ch`,
-        Deno.env.get('KULTURTEST_KOPIE') || 'ptributsch@tricomm.ch',
+        kopie,
       );
       await mail(
-        Deno.env.get('KULTURTEST_KOPIE') || 'ptributsch@tricomm.ch',
+        kopie,
         `Kultur-Selbsttest ausgefüllt: ${zeile.email}`,
         `Adresse: ${zeile.email}\nZeit: ${new Date().toISOString()}\n\n${text}\n\nAntworten (12 Felder, je Haltung, Klarheit, Fähigkeit, Spielraum):\n${JSON.stringify(zeile.antworten)}`,
         zeile.email,

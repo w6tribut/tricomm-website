@@ -185,6 +185,7 @@ import { kontakt } from '../data/site.js';
   let antworten = daten.felder.map(() => [0, 0, 0, 0]);
   let seite = 0;
   let anfrageId = '';
+  let mailBereit = false;
 
   $('kt-web-beispiel').innerHTML = spiderweb(daten, auswerten(BEISPIEL).felder.map((f) => f.wert));
 
@@ -258,6 +259,8 @@ import { kontakt } from '../data/site.js';
     return j;
   }
 
+  if (kulturtestApi) ruf({ aktion: 'status' }).then((j) => { mailBereit = j.mail === true; }).catch(() => {});
+
   $('kt-los').addEventListener('click', () => {
     antworten = daten.felder.map(() => [0, 0, 0, 0]);
     seite = 0;
@@ -274,6 +277,11 @@ import { kontakt } from '../data/site.js';
   $('kt-weiter').addEventListener('click', () => {
     if (seite < 11) { seite++; zeichneSeite(); zeige('kt-test', 'kt-feld'); return; }
     if (!kulturtestApi) { zeichneResultat(''); return; }
+    if (!mailBereit) {
+      ruf({ aktion: 'anonym', antworten }).catch(() => {});
+      zeichneResultat('');
+      return;
+    }
     $('kt-mail-1').hidden = false;
     $('kt-mail-2').hidden = true;
     meldung('');
