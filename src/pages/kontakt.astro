@@ -64,6 +64,11 @@ import { kontakt } from '../data/site.js';
   <script is:inline define:vars={{ mail: kontakt.mail }}>
     const form = document.getElementById('kontaktformular');
     const meldung = document.getElementById('meldung');
+    const anliegen = new URLSearchParams(location.search).getAll('anliegen').map((t) => t.slice(0, 200)).slice(0, 9);
+    if (anliegen.length) {
+      const feld = document.querySelector('textarea[name="nachricht"]');
+      if (feld && !feld.value) feld.value = 'Das trifft auf mich zu:\n' + anliegen.map((t) => '- ' + t).join('\n') + '\n\n';
+    }
     const thema = new URLSearchParams(location.search).get('thema');
     if (thema) {
       const sel = document.getElementById('thema');

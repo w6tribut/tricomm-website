@@ -31,38 +31,43 @@ const namen = { coaching: 'Coaching', consulting: 'Consulting', culture: 'Cultur
     <div class="stapel schmal" style="gap: 12px">
       <p class="eyebrow">Drei Wege</p>
       <h2>Wobei kann ich dich begleiten?</h2>
+      <p>Kreuze an, was auf dich zutrifft. Deine Auswahl nehme ich ins erste Gespräch mit.</p>
     </div>
     <div class="reihe">
       <article class="card">
         <h3><img class="figur" src="/img/figur-gruen.png" alt="" width="400" height="329" />Coaching</h3>
         <p><strong>Für dich als Person und das Team.</strong></p>
-        <ul>
-          <li>Neu anfangen: du übernimmst eine Führungsfunktion oder ein neues Team</li>
-          <li>Standort bestimmen: wo du beruflich stehst, wo ihr als Team steht</li>
-          <li>Konflikte lösen und Vertrauen aufbauen, im Gespräch zu zweit oder im Team</li>
+        <ul class="wahl">
+          <li><label><input type="checkbox" data-saeule="Coaching" value="Neu anfangen: du übernimmst eine Führungsfunktion oder ein neues Team" /><span>Neu anfangen: du übernimmst eine Führungsfunktion oder ein neues Team</span></label></li>
+          <li><label><input type="checkbox" data-saeule="Coaching" value="Standort bestimmen: wo du beruflich stehst, wo ihr als Team steht" /><span>Standort bestimmen: wo du beruflich stehst, wo ihr als Team steht</span></label></li>
+          <li><label><input type="checkbox" data-saeule="Coaching" value="Konflikte lösen und Vertrauen aufbauen, im Gespräch zu zweit oder im Team" /><span>Konflikte lösen und Vertrauen aufbauen, im Gespräch zu zweit oder im Team</span></label></li>
         </ul>
         <a class="unten" href="/coaching">Mehr zum Coaching</a>
       </article>
       <article class="card">
         <h3><img class="figur" src="/img/figur-blau.png" alt="" width="265" height="400" />Consulting</h3>
         <p><strong>Für Strategie, Prozesse und Projekte.</strong></p>
-        <ul>
-          <li>Strategie und Struktur passen nicht mehr zusammen</li>
-          <li>Ein Vorhaben braucht jemanden, der es führt</li>
-          <li>Du suchst einen Verwaltungsrat mit Praxiserfahrung</li>
+        <ul class="wahl">
+          <li><label><input type="checkbox" data-saeule="Consulting" value="Strategie und Struktur passen nicht mehr zusammen" /><span>Strategie und Struktur passen nicht mehr zusammen</span></label></li>
+          <li><label><input type="checkbox" data-saeule="Consulting" value="Ein Vorhaben braucht jemanden, der es führt" /><span>Ein Vorhaben braucht jemanden, der es führt</span></label></li>
+          <li><label><input type="checkbox" data-saeule="Consulting" value="Du suchst einen Verwaltungsrat mit Praxiserfahrung" /><span>Du suchst einen Verwaltungsrat mit Praxiserfahrung</span></label></li>
         </ul>
         <a class="unten" href="/consulting">Mehr zum Consulting</a>
       </article>
       <article class="card">
         <h3><img class="figur" src="/img/figur-petrol.png" alt="" width="337" height="400" />Culture</h3>
         <p><strong>Für dein Unternehmen.</strong></p>
-        <ul>
-          <li>Du willst wissen, wie die Kultur in deinem Unternehmen wirklich ist</li>
-          <li>Leitbild und Werte sollen gelebt werden, nicht nur an der Wand hängen</li>
-          <li>Eine Veränderung steht an, und die Kultur muss sie mittragen</li>
+        <ul class="wahl">
+          <li><label><input type="checkbox" data-saeule="Culture" value="Du willst wissen, wie die Kultur in deinem Unternehmen wirklich ist" /><span>Du willst wissen, wie die Kultur in deinem Unternehmen wirklich ist</span></label></li>
+          <li><label><input type="checkbox" data-saeule="Culture" value="Leitbild und Werte sollen gelebt werden, nicht nur an der Wand hängen" /><span>Leitbild und Werte sollen gelebt werden, nicht nur an der Wand hängen</span></label></li>
+          <li><label><input type="checkbox" data-saeule="Culture" value="Eine Veränderung steht an, und die Kultur muss sie mittragen" /><span>Eine Veränderung steht an, und die Kultur muss sie mittragen</span></label></li>
         </ul>
         <a class="unten" href="/culture">Mehr zu Culture</a>
       </article>
+    </div>
+    <div class="wahl-leiste" id="wahl-leiste" hidden>
+      <span id="wahl-zahl"></span>
+      <a class="btn" id="wahl-link" href="/kontakt">Mit dieser Auswahl anfragen</a>
     </div>
   </section>
 
@@ -195,4 +200,25 @@ const namen = { coaching: 'Coaching', consulting: 'Consulting', culture: 'Cultur
       ))}
     </div>
   </section>
+  <script is:inline>
+    (function () {
+      var boxen = document.querySelectorAll('.wahl input');
+      var leiste = document.getElementById('wahl-leiste');
+      var zahl = document.getElementById('wahl-zahl');
+      var link = document.getElementById('wahl-link');
+      function neu() {
+        var an = [].filter.call(boxen, function (b) { return b.checked; });
+        leiste.hidden = an.length === 0;
+        if (!an.length) return;
+        zahl.textContent = an.length === 1 ? '1 Punkt angekreuzt' : an.length + ' Punkte angekreuzt';
+        var saeulen = an.map(function (b) { return b.dataset.saeule; }).filter(function (v, i, a) { return a.indexOf(v) === i; });
+        var q = new URLSearchParams();
+        if (saeulen.length === 1) q.set('thema', saeulen[0]);
+        an.forEach(function (b) { q.append('anliegen', b.value); });
+        link.href = '/kontakt?' + q.toString();
+      }
+      [].forEach.call(boxen, function (b) { b.addEventListener('change', neu); });
+      neu();
+    })();
+  </script>
 </Base>
