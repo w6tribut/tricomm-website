@@ -4,6 +4,8 @@
   --blau-mittel: #0e5a85;
   --gruen: #6cb42d;
   --gruen-hell: #8fd44f;
+  --aktion: #c3e048;
+  --aktion-dunkel: #b2d033;
   --petrol: #00998e;
   --petrol-text: #00766e;
   --petrol-hell: #5fd0c6;
@@ -53,8 +55,11 @@ a:hover { color: #002c45; }
 .dot.culture { background: var(--petrol); }
 .dot.klein { width: 10px; height: 10px; margin-right: 8px; }
 
-.btn { display: inline-block; font-family: var(--kopf); background: var(--gruen); color: var(--blau-dunkel); text-decoration: none; font-weight: 700; font-size: 18px; padding: 14px 26px; border-radius: 999px; border: 2px solid var(--gruen); cursor: pointer; }
-.btn:hover { background: #5ca021; border-color: #5ca021; color: var(--blau-dunkel); }
+.btn { display: inline-block; font-family: var(--kopf); background: var(--aktion); color: var(--blau-dunkel); text-decoration: none; font-weight: 700; font-size: 18px; padding: 14px 26px; border-radius: 999px; border: 2px solid var(--aktion); cursor: pointer; }
+.btn:hover { background: var(--aktion-dunkel); border-color: var(--aktion-dunkel); color: var(--blau-dunkel); }
+.claim { display: flex; flex-direction: column; gap: 0.14em; font-size: clamp(40px, 5.8vw, 84px); }
+.claim span { display: flex; align-items: center; gap: 0.26em; }
+.claim img { height: 0.86em; width: 0.72em; object-fit: contain; }
 .btn.ghost { background: transparent; border-color: var(--blau); color: var(--blau); }
 .btn.ghost:hover { background: var(--blau); color: #fff; }
 .blau .btn.ghost { border-color: #fff; color: #fff; }
