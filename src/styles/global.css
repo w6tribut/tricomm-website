@@ -109,7 +109,9 @@ a:hover { color: #002c45; }
 .nav { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 26px; }
 .nav a { font-family: var(--kopf); text-decoration: none; font-size: 17px; font-weight: 600; padding: 10px 0; }
 .nav a[aria-current='page'] { box-shadow: 0 3px 0 var(--gruen); }
-.nav .btn { padding: 9px 20px; font-size: 16px; }
+.kopf-cta { padding: 9px 20px; font-size: 16px; }
+.kopf .nav { margin-left: auto; }
+.nav-mobil, .menue-knopf { display: none; }
 
 .fuss { background: var(--blau); color: #fff; }
 .fuss a { color: #fff; }
@@ -143,7 +145,6 @@ a:hover { color: #002c45; }
   .marke { font-size: 26px; }
   .zwei { gap: 32px; }
   .bild img { height: 320px; }
-  .kopf { position: static; }
   .tabelle th { width: 120px; }
 }
 
@@ -171,4 +172,34 @@ a:hover { color: #002c45; }
   .netz { padding: 16px 26px 14px; }
   .spiderweb .feld { font-size: 23px; }
   .spiderweb .quad { font-size: 25px; }
+}
+
+/* Menüfenster, auf allen Breiten vorhanden, der Knopf dazu nur am Handy */
+.menue { border: 0; padding: 0; margin: 0; width: 100%; max-width: 100%; height: 100%; max-height: 100%; background: var(--blau); color: #fff; }
+.menue[open] { display: flex; flex-direction: column; gap: 20px; padding: 16px 20px calc(24px + env(safe-area-inset-bottom)); overflow-y: auto; }
+.menue::backdrop { background: rgba(11, 43, 61, 0.6); }
+.menue-kopf { display: flex; align-items: center; justify-content: space-between; }
+.menue .marke { color: #fff; font-size: 24px; }
+.menue .marke img { width: 36px; height: 36px; background: #fff; border-radius: 8px; padding: 3px; box-sizing: border-box; }
+.menue-zu { background: transparent; border: 2px solid #fff; color: #fff; border-radius: 999px; width: 48px; height: 48px; display: grid; place-items: center; cursor: pointer; }
+.menue nav { display: flex; flex-direction: column; }
+.menue nav a { color: #fff; text-decoration: none; font-family: var(--kopf); font-weight: 700; font-size: 26px; padding: 13px 0; border-bottom: 1px solid #2e6a8c; }
+.menue nav a[aria-current='page'] { color: var(--gruen-hell); }
+.menue .btn { background: #fff; border-color: #fff; color: var(--blau); align-self: flex-start; margin-top: 4px; }
+
+@media (max-width: 720px) {
+  .kopf .wrap { flex-wrap: nowrap; padding-block: 10px; gap: 12px; }
+  .kopf .nav { display: none; }
+  .kopf-cta { margin-left: auto; padding: 9px 16px; font-size: 15px; white-space: nowrap; }
+  .marke { font-size: 24px; gap: 9px; }
+  .marke img { width: 38px; height: 38px; }
+  .nav-mobil { display: block; background: #fff; border-bottom: 1px solid var(--linie); }
+  .nav-mobil .wrap { display: flex; flex-wrap: wrap; gap: 0 18px; padding-block: 6px; }
+  .menue-knopf { display: inline-flex; align-items: center; gap: 8px; position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 12; background: var(--blau-dunkel); color: #fff; border: 2px solid #fff; border-radius: 999px; padding: 12px 18px; font-family: var(--kopf); font-weight: 700; font-size: 16px; box-shadow: 0 6px 20px rgba(11, 43, 61, 0.35); cursor: pointer; }
+  .fuss { padding-bottom: 72px; }
+}
+@media (max-width: 360px) {
+  h1, h2, h3 { overflow-wrap: break-word; hyphens: auto; }
+  .marke { font-size: 21px; }
+  .kopf-cta { padding: 8px 12px; font-size: 14px; }
 }

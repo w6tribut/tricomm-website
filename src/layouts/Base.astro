@@ -57,10 +57,43 @@ const kanonisch = new URL(pfad, Astro.site).href;
         </a>
         <nav class="nav" aria-label="Hauptnavigation">
           {nav.map(([h, t]) => <a href={h} aria-current={aktiv(h) ? 'page' : undefined}>{t}</a>)}
-          <a class="btn" href="/kontakt">Gespräch vereinbaren</a>
         </nav>
+        <a class="btn kopf-cta" href="/kontakt">Gespräch vereinbaren</a>
       </div>
     </header>
+    <nav class="nav nav-mobil" aria-label="Hauptnavigation, Übersicht">
+      <div class="wrap">
+        {nav.map(([h, t]) => <a href={h} aria-current={aktiv(h) ? 'page' : undefined}>{t}</a>)}
+      </div>
+    </nav>
+    <button class="menue-knopf" type="button" id="menue-auf" aria-haspopup="dialog" aria-controls="menue">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" /></svg>
+      Menü
+    </button>
+    <dialog class="menue" id="menue" aria-label="Menü">
+      <div class="menue-kopf">
+        <span class="marke"><img src="/img/logo.png" alt="" width="36" height="36" /><span><span class="tri">tri</span><span class="comm">COMM</span></span></span>
+        <button type="button" id="menue-zu" class="menue-zu" aria-label="Menü schliessen">
+          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" /></svg>
+        </button>
+      </div>
+      <nav aria-label="Alle Seiten">
+        <a href="/" aria-current={pfad === '/' ? 'page' : undefined}>Start</a>
+        {nav.map(([h, t]) => <a href={h} aria-current={aktiv(h) ? 'page' : undefined}>{t}</a>)}
+        <a href="/kontakt" aria-current={aktiv('/kontakt') ? 'page' : undefined}>Kontakt</a>
+      </nav>
+      <a class="btn" href="/kontakt">Gespräch vereinbaren</a>
+    </dialog>
+    <script is:inline>
+      (function () {
+        var d = document.getElementById('menue');
+        var auf = document.getElementById('menue-auf');
+        if (!d || !auf || !d.showModal) return;
+        auf.addEventListener('click', function () { d.showModal(); });
+        document.getElementById('menue-zu').addEventListener('click', function () { d.close(); });
+        d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
+      })();
+    </script>
     <main id="inhalt">
       <slot />
     </main>
