@@ -29,6 +29,8 @@ const db = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SE
 
 const auf100 = (m: number) => Math.round(((m - 1) / 5) * 100);
 const stufeVon = (w: number) => (w < 40 ? 0 : w < 60 ? 1 : w < 80 ? 2 : 3);
+// Branche und Grösse: kurze Texte aus der Auswahl am Anfang des Tests.
+const kurz = (v: unknown) => String(v || '').replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, 60) || null;
 
 function auswerten(a: number[][]) {
   const felder = a.map((x, i) => {
@@ -126,7 +128,7 @@ Deno.serve(async (req: Request) => {
       if (heute.error) console.error('kulturtest anonym zaehlen', heute.error);
       let gespeichert = false;
       if ((heute.count || 0) < MAX_ANONYM_PRO_TAG) {
-        const eintrag = await db.from('kulturtest_anfragen').insert({ antworten: b.antworten, werte: auswerten(b.antworten) });
+        const eintrag = await db.from('kulturtest_anfragen').insert({ antworten: b.antworten, werte: auswerten(b.antworten), branche: kurz(b.branche), groesse: kurz(b.groesse) });
         if (eintrag.error) console.error('kulturtest anonym speichern', eintrag.error);
         else gespeichert = true;
       }
@@ -146,7 +148,7 @@ Deno.serve(async (req: Request) => {
 
       // Ohne Mailversand: Antworten ohne Adresse speichern, die Seite zeigt das Resultat direkt.
       if (!Deno.env.get('RESEND_API_KEY')) {
-        const eintrag = await db.from('kulturtest_anfragen').insert({ antworten: b.antworten, werte });
+        const eintrag = await db.from('kulturtest_anfragen').insert({ antworten: b.antworten, werte, branche: kurz(b.branche), groesse: kurz(b.groesse) });
         if (eintrag.error) console.error('kulturtest ohne Mail speichern', eintrag.error);
         return antwort(200, { ok: false, ohneMail: true });
       }
@@ -171,6 +173,8 @@ Deno.serve(async (req: Request) => {
         code_laeuft_ab: new Date(Date.now() + GUELTIG_MINUTEN * 60 * 1000).toISOString(),
         antworten: b.antworten,
         werte,
+        branche: kurz(b.branche),
+        groesse: kurz(b.groesse),
       });
       if (eintrag.error) throw eintrag.error;
 
@@ -208,16 +212,17 @@ Deno.serve(async (req: Request) => {
 
       const kopie = Deno.env.get('KULTURTEST_KOPIE') || 'ptributsch@tricomm.ch';
       const { text } = resultatText(zeile.antworten);
+      const angaben = `Branche: ${zeile.branche || 'keine Angabe'}\nGrösse: ${zeile.groesse || 'keine Angabe'}`;
       await mail(
         zeile.email,
         'Dein Resultat im Kultur-Selbsttest',
-        `Danke, dass du den Kultur-Selbsttest ausgefüllt hast. Hier ist dein Resultat.\n\n${text}\n\nDas Resultat zeigt deine persönliche Einschätzung. Ob dein Team dasselbe sieht, zeigt erst die begleitete Kulturdiagnose.\n\nWenn du darüber reden willst, antworte einfach auf diese Nachricht.\n\nPatrick Tributsch\ntriCOMM GmbH\nhttps://www.tricomm.ch`,
+        `Danke, dass du den Kultur-Selbsttest ausgefüllt hast. Hier ist dein Resultat.\n\n${angaben}\n\n${text}\n\nDas Resultat zeigt deine persönliche Einschätzung. Ob dein Team dasselbe sieht, zeigt erst die begleitete Kulturdiagnose.\n\nWenn du darüber reden willst, antworte einfach auf diese Nachricht.\n\nPatrick Tributsch\ntriCOMM GmbH\nhttps://www.tricomm.ch`,
         kopie,
       );
       await mail(
         kopie,
         `Kultur-Selbsttest ausgefüllt: ${zeile.email}`,
-        `Adresse: ${zeile.email}\nZeit: ${new Date().toISOString()}\n\n${text}\n\nAntworten (12 Felder, je Haltung, Klarheit, Fähigkeit, Spielraum):\n${JSON.stringify(zeile.antworten)}`,
+        `Adresse: ${zeile.email}\n${angaben}\nZeit: ${new Date().toISOString()}\n\n${text}\n\nAntworten (12 Felder, je Haltung, Klarheit, Fähigkeit, Spielraum):\n${JSON.stringify(zeile.antworten)}`,
         zeile.email,
       );
       return antwort(200, { ok: true });

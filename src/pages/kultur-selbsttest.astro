@@ -27,6 +27,27 @@ import { kontakt } from '../data/site.js';
     </div>
   </section>
 
+  <section class="grund" id="kt-vorab" hidden>
+    <div class="wrap abschnitt" style="max-width: 760px">
+      <div class="kt-karte stapel">
+        <h2 tabindex="-1" id="kt-vorab-titel">Zwei Angaben vorab</h2>
+        <p>Damit ich dein Resultat einordnen kann. Eine Schule mit zwanzig Lehrpersonen funktioniert anders als ein Industriebetrieb mit dreihundert Mitarbeitenden.</p>
+        <div class="formular">
+          <label>Branche
+            <select id="kt-branche"><option value="">Bitte wählen</option></select>
+          </label>
+          <label>Grösse der Organisation
+            <select id="kt-groesse"><option value="">Bitte wählen</option></select>
+          </label>
+        </div>
+        <div class="kt-nav">
+          <button class="btn ghost" id="kt-vorab-zurueck" type="button">Abbrechen</button>
+          <button class="btn" id="kt-vorab-weiter" type="button" disabled>Weiter zu den Aussagen</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="grund" id="kt-test" hidden>
     <div class="wrap abschnitt" style="max-width: 860px">
       <div class="kt-fortschritt" id="kt-fortschritt" aria-hidden="true"></div>
@@ -80,6 +101,7 @@ import { kontakt } from '../data/site.js';
         <h1 tabindex="-1" id="kt-res-titel" style="font-size: clamp(36px, 4.6vw, 56px)">Dein Resultat</h1>
         <button class="btn ghost" id="kt-neustart" type="button">Neu starten</button>
       </div>
+      <p class="leise" id="kt-res-angaben"></p>
       <div id="kt-res-hinweis"></div>
       <div class="kt-zwei">
         <div class="kt-karte kt-rand">
@@ -175,7 +197,7 @@ import { kontakt } from '../data/site.js';
   const $ = (id) => document.getElementById(id);
   const sicher = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
   const messen = (name) => { if (window.va) window.va('event', { name }); };
-  const ansichten = ['kt-start', 'kt-test', 'kt-mail', 'kt-resultat'];
+  const ansichten = ['kt-start', 'kt-vorab', 'kt-test', 'kt-mail', 'kt-resultat'];
   const zeige = (id, fokus) => {
     ansichten.forEach((a) => { $(a).hidden = a !== id; });
     window.scrollTo(0, 0);
@@ -186,6 +208,14 @@ import { kontakt } from '../data/site.js';
   let antworten = daten.felder.map(() => [0, 0, 0, 0]);
   let seite = 0;
   let anfrageId = '';
+  let branche = '';
+  let groesse = '';
+  const optionen = (liste) => '<option value="">Bitte wählen</option>' + liste.map((t) => `<option>${sicher(t)}</option>`).join('');
+  $('kt-branche').innerHTML = optionen(daten.branchen);
+  $('kt-groesse').innerHTML = optionen(daten.groessen);
+  const pruefeVorab = () => { $('kt-vorab-weiter').disabled = !$('kt-branche').value || !$('kt-groesse').value; };
+  $('kt-branche').addEventListener('change', pruefeVorab);
+  $('kt-groesse').addEventListener('change', pruefeVorab);
   let mailBereit = false;
 
   $('kt-web-beispiel').innerHTML = spiderweb(daten, auswerten(BEISPIEL).felder.map((f) => f.wert));
@@ -211,7 +241,7 @@ import { kontakt } from '../data/site.js';
       })
       .join('');
     $('kt-weiter').textContent = seite === 11 ? 'Zum Resultat' : 'Weiter';
-    $('kt-zurueck').textContent = seite === 0 ? 'Abbrechen' : 'Zurück';
+    $('kt-zurueck').textContent = 'Zurück';
     pruefeWeiter();
   }
   const pruefeWeiter = () => { $('kt-weiter').disabled = antworten[seite].includes(0); };
@@ -221,6 +251,7 @@ import { kontakt } from '../data/site.js';
 
   function zeichneResultat(hinweis) {
     const r = auswerten(antworten);
+    $('kt-res-angaben').textContent = branche && groesse ? `${branche}, ${groesse}` : '';
     $('kt-res-hinweis').innerHTML = hinweis ? `<p class="meldung">${sicher(hinweis)}</p>` : '';
     $('kt-web').innerHTML = spiderweb(daten, r.felder.map((f) => f.wert));
     $('kt-quadranten').innerHTML = r.quadranten.map((v, q) => balken(daten.quadranten[q].name, v, daten.quadranten[q].farbe)).join('');
@@ -265,9 +296,16 @@ import { kontakt } from '../data/site.js';
   $('kt-los').addEventListener('click', () => {
     antworten = daten.felder.map(() => [0, 0, 0, 0]);
     seite = 0;
+    pruefeVorab();
+    zeige('kt-vorab', 'kt-vorab-titel');
+    messen('Kultur-Selbsttest gestartet');
+  });
+  $('kt-vorab-zurueck').addEventListener('click', () => { zeige('kt-start'); });
+  $('kt-vorab-weiter').addEventListener('click', () => {
+    branche = $('kt-branche').value;
+    groesse = $('kt-groesse').value;
     zeichneSeite();
     zeige('kt-test', 'kt-feld');
-    messen('Kultur-Selbsttest gestartet');
   });
   $('kt-form').addEventListener('change', (e) => {
     const t = e.target;
@@ -279,7 +317,7 @@ import { kontakt } from '../data/site.js';
     if (seite < 11) { seite++; zeichneSeite(); zeige('kt-test', 'kt-feld'); return; }
     if (!kulturtestApi) { zeichneResultat(''); return; }
     if (!mailBereit) {
-      ruf({ aktion: 'anonym', antworten }).catch(() => {});
+      ruf({ aktion: 'anonym', antworten, branche, groesse }).catch(() => {});
       zeichneResultat('');
       return;
     }
@@ -289,7 +327,7 @@ import { kontakt } from '../data/site.js';
     zeige('kt-mail', 'kt-mail-titel');
   });
   $('kt-zurueck').addEventListener('click', () => {
-    if (seite === 0) { zeige('kt-start'); return; }
+    if (seite === 0) { zeige('kt-vorab', 'kt-vorab-titel'); return; }
     seite--;
     zeichneSeite();
     zeige('kt-test', 'kt-feld');
@@ -302,7 +340,7 @@ import { kontakt } from '../data/site.js';
     knopf.disabled = true;
     meldung('Code wird gesendet.');
     try {
-      const j = await ruf({ aktion: 'start', email, einwilligung: true, antworten, falle: $('kt-falle').value });
+      const j = await ruf({ aktion: 'start', email, einwilligung: true, antworten, branche, groesse, falle: $('kt-falle').value });
       if (j.ok) {
         anfrageId = j.id;
         $('kt-mail-1').hidden = true;

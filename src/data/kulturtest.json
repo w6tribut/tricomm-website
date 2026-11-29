@@ -1,4 +1,24 @@
 {
+ "branchen": [
+  "Bildung",
+  "Gesundheit und Soziales",
+  "Öffentliche Verwaltung",
+  "Industrie und Produktion",
+  "Bau und Immobilien",
+  "Handel",
+  "Finanzen und Versicherung",
+  "IT und Technologie",
+  "Beratung und Dienstleistung",
+  "Gastgewerbe und Tourismus",
+  "Verein, Stiftung, Non-Profit",
+  "Andere"
+ ],
+ "groessen": [
+  "1 bis 9 Mitarbeitende",
+  "10 bis 49 Mitarbeitende",
+  "50 bis 249 Mitarbeitende",
+  "250 und mehr Mitarbeitende"
+ ],
  "quadranten": [
   {
    "name": "Wir wollen",
